@@ -25,3 +25,13 @@
     @include('frontend::user.setting.include.__profile')
 
 @endsection
+@section('script')
+    <script src="{{ asset('frontend/js/intlTelInput.min.js') }}"></script>
+    <script>
+        const input = document.querySelector("#phone");
+        window.intlTelInput(input, {
+            showSelectedDialCode: true,
+            utilsScript: "{{ asset('frontend/js/utils.js') }}",
+        });
+    </script>
+@endsection
