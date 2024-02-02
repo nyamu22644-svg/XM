@@ -122,7 +122,6 @@ class IBSchemaController extends Controller
             'group' => 'required',
             'type' => Rule::unique('ib_schemas')->ignore($id),
 
-
         ]);
 
         if ($validator->fails()) {
