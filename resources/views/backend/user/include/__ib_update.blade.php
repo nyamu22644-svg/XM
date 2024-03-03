@@ -3,7 +3,7 @@
     class="modal fade"
     id="updateIBModal"
     tabindex="-1"
-    aria-labelledby="sendEmailModalLabel"
+    aria-labelledby="updateIBModalLabel"
     aria-hidden="true"
 >
     <div class="modal-dialog modal-md modal-dialog-centered">
