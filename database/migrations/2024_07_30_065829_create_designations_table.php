@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->boolean('status')->default(true);
-            $table->foreign('parent_id')->references('id')->on('departments');
+            $table->foreign('parent_id')->references('id')->on('designations');
             $table->timestamps();
         });
     }
