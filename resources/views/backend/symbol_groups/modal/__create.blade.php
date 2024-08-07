@@ -38,11 +38,12 @@
                                 <label for="" class="form-label">
                                     {{ __('Select Symbols') }}
                                 </label>
-                                <select name="symbols[]" class="select2 form-control w-full" multiple="multiple">
+                                <select name="symbol_groups[]" class="select2 form-control w-full" multiple="multiple">
                                     
                                 </select>
                                 <div class="invalid-feedback" id="symbols-error" style="display: none;"></div>
                             </div>
+                           
                         </div>
                         <div class="action-btns text-right mt-10">
                             <button type="submit" class="btn btn-dark inline-flex items-center justify-center mr-2">
