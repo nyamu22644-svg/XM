@@ -91,6 +91,34 @@
                                 </div>
                             </div>
                         </div>
+                    @elseif($field['name'] == 'font_family')
+                        <div class="lg:col-span-6 md:col-span-3 sm:col-span-2">
+                            <hr class="dark:border-slate-700 my-6">
+                            <div class="flex flex-wrap items-center gap-7 gap-x-3 pt-3">
+                                <label for="" class="form-label !flex items-center !w-auto !mb-0">
+                                    {{ __($field['label']) }}
+                                    <iconify-icon class="toolTip onTop ml-1" icon="lucide:info" data-tippy-content="{{ __($field['description']) }}"></iconify-icon>
+                                </label>
+                                <div class="flex items-center space-x-7 flex-wrap">
+                                    @foreach ($field['options'] as $value => $label)
+                                        <div class="success-radio">
+                                            <label class="flex items-center cursor-pointer">
+                                                <input
+                                                    type="radio"
+                                                    class="hidden"
+                                                    name="{{$field['name']}}"
+                                                    value="{{ $value }}"
+                                                    {{ oldSetting($field['name'],$section) === $value ? 'checked' : '' }}>
+                                                <span class="flex-none bg-white dark:bg-slate-500 rounded-full border inline-flex ltr:mr-2 rtl:ml-2 relative transition-all duration-150 h-[16px] w-[16px] border-slate-400 dark:border-slate-600 dark:ring-slate-700"></span>
+                                                <span class="text-success text-sm leading-6 capitalize">
+                                                    {{ $label }}
+                                                </span>
+                                            </label>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
                     @else
                         <div class="lg:col-span-6">
                             <div class="input-area">
