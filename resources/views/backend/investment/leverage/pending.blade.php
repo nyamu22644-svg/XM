@@ -12,10 +12,8 @@
     <div class="card">
         <div class="card-body relative px-6 pt-3">
             <div class="overflow-x-auto -mx-6 dashcode-data-table">
-                <span class="col-span-8 hidden"></span>
-                <span class="col-span-4 hidden"></span>
                 <div class="inline-block min-w-full align-middle">
-                    <div class="overflow-hidden ">
+                    <div class="overflow-hidden">
                         <table class="min-w-full divide-y divide-slate-100 table-fixed dark:divide-slate-700" id="dataTable">
                             <thead>
                                 <tr>
@@ -51,32 +49,22 @@
                                         <td>{{ $update->last_leverage }}</td>
                                         <td>{{ $update->updated_leverage }}</td>
                                         <td>{{ $update->forexAccount->currency }}</td>
-                                        <td>{{ $update->forexAccount->balance }}</td>
-                                        <td>{{ $update->forexAccount->equity }}</td>
+                                        <td><strong>{{ $update->forexAccount->balance }}</strong></td>
+                                        <td><strong>{{ $update->forexAccount->equity }}</strong></td>
                                         <td>{{ $update->created_at->format('M d, Y H:i') }}</td>
                                         <td>
                                             <div class="badge bg-warning text-warning bg-opacity-30 capitalize">Pending</div>
                                         </td>
                                         <td>
                                             <div class="flex space-x-3 rtl:space-x-reverse">
-                                                <form method="POST" action="{{ route('admin.pending-leverage') }}">
-                                                    @csrf
-                                                    <input type="hidden" name="id" value="{{ $update->id }}">
-                                                    <input type="hidden" name="action" value="approve">
-                                                    <button type="submit" class="btn btn-sm btn-light inline-flex items-center">
-                                                        <iconify-icon class="text-xl ltr:mr-2 rtl:ml-2" icon="lucide:check"></iconify-icon>
-                                                        <span>{{ __('Approve') }}</span>
-                                                    </button>
-                                                </form>
-                                                <form method="POST" action="{{ route('admin.pending-leverage') }}">
-                                                    @csrf
-                                                    <input type="hidden" name="id" value="{{ $update->id }}">
-                                                    <input type="hidden" name="action" value="reject">
-                                                    <button type="submit" class="btn btn-sm btn-danger inline-flex items-center">
-                                                        <iconify-icon class="text-xl ltr:mr-2 rtl:ml-2" icon="mdi:close"></iconify-icon>
-                                                        <span>{{ __('Reject') }}</span>
-                                                    </button>
-                                                </form>
+                                                <button type="button" data-id="{{ $update->id }}" data-action="approve" class="btn btn-sm btn-light inline-flex items-center leverageAction">
+                                                    <iconify-icon class="text-xl ltr:mr-2 rtl:ml-2" icon="lucide:check"></iconify-icon>
+                                                    <span>{{ __('Approve') }}</span>
+                                                </button>
+                                                <button type="button" data-id="{{ $update->id }}" data-action="reject" class="btn btn-sm btn-danger inline-flex items-center leverageAction">
+                                                    <iconify-icon class="text-xl ltr:mr-2 rtl:ml-2" icon="mdi:close"></iconify-icon>
+                                                    <span>{{ __('Reject') }}</span>
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
@@ -88,11 +76,47 @@
             </div>
         </div>
     </div>
+
+    @include('backend.investment.leverage.include.__leverage_confirm') 
 @endsection
 
 @section('script')
     <script>
-        $('#dataTable').DataTable({
+        $(document).on('click', '.leverageAction', function() {
+            var actionType = $(this).data('action');
+            var leverageId = $(this).data('id');
+
+            // Set values in the modal form
+            $('#action_type').val(actionType);
+            $('#leverage_id').val(leverageId);
+            $('#actionMessage').text(actionType === 'approve' ? 'approve' : 'reject');
+
+            // Show modal
+            $('#confirmLeverageAction').modal('show');
+        });
+        $('#leverageActionForm').on('submit', function(e) {
+    e.preventDefault();
+    var form = $(this);
+    var url = '{{ route("admin.pending-leverage.action") }}';
+
+    $.ajax({
+        type: 'POST',
+        url: url,
+        data: form.serialize(),
+        success: function(response) {
+            console.log(response.message); // Debug log to see the full message
+            $('#confirmLeverageAction').modal('hide');
+            tNotify('success', response.message);  // Display the success message in notify
+            location.reload(); // Redirect back to the pending leverage page
+        },
+        error: function(xhr) {
+            $('#confirmLeverageAction').modal('hide');
+            var errorMessage = xhr.responseJSON?.message || 'Action failed. Please try again.';
+            tNotify('error', errorMessage);
+        }
+    });
+});
+    $('#dataTable').DataTable({
             dom: "<'min-w-full't><'flex justify-between items-center border-t border-slate-100 dark:border-slate-700 px-4 py-5'lip>",
             processing: true,
             searching: false,
