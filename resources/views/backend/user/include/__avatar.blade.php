@@ -1,4 +1,4 @@
-<div class="flex items-center">
+<a href="{{ route('admin.user.edit',$id) }}" class="flex items-center" target="_blank">
     <div class="flex-none">
         <div class="w-8 h-8 rounded-[100%] ltr:mr-3 rtl:ml-3">
             <img src="{{ getFilteredPath($avatar, 'global/materials/user.png') }}" alt="" class="w-full h-full rounded-[100%] object-cover">
@@ -12,4 +12,4 @@
             {{ safe($email) }}
         </div>
     </div>
-</div>
+</a>
