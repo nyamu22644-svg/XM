@@ -1,0 +1,607 @@
+.cp-manage-page {
+    position: relative;
+    width: min(100%, 560px);
+    min-height: calc(100vh - 150px);
+    margin: -4px auto 0;
+    padding: 0 0 72px;
+}
+
+.cp-manage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 28px;
+}
+
+.cp-manage-header h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 680;
+    letter-spacing: -.04em;
+}
+
+.cp-manage-close,
+.cp-manage-panel-close {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    place-items: center;
+    background: transparent;
+    color: #f7f8ff;
+    font-size: 31px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.cp-manage-account {
+    margin-bottom: 27px;
+}
+
+.cp-manage-account-select-wrap {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 58px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 34px;
+    padding: 0 16px;
+    border-radius: 30px;
+    background: #273148;
+}
+
+.cp-flag {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: white;
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Account flags describe the account denomination, never the customer's residence. */
+.cp-flag.cp-flag-us {
+    position: relative;
+    overflow: hidden;
+    background: repeating-linear-gradient(to bottom, #b22234 0 8%, #fff 8% 16%);
+}
+
+.cp-flag.cp-flag-us::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 46%;
+    height: 55%;
+    background: #3c3b6e;
+    content: '';
+}
+
+.cp-flag.cp-flag-default {
+    background: #7f8799;
+}
+
+.cp-manage-account-select,
+.cp-manage-account-select-static {
+    width: auto;
+    max-width: min(68vw, 350px);
+    padding: 0 24px 0 0;
+    border: 0;
+    appearance: none;
+    outline: none;
+    background: transparent;
+    color: #f7f8ff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cp-manage-account-select option {
+    background: #171d2d;
+    color: #f7f8ff;
+}
+
+.cp-manage-select-chevron {
+    position: absolute;
+    right: 15px;
+    color: #d7dbea;
+    font-size: 25px;
+    pointer-events: none;
+}
+
+.cp-manage-account-tags {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.cp-manage-tag {
+    display: inline-flex;
+    min-height: 31px;
+    align-items: center;
+    padding: 3px 10px;
+    border: 1px solid #8790a4;
+    border-radius: 9px;
+    color: #b7bfce;
+    font-size: 13px;
+}
+
+.cp-manage-tag.cp-manage-real {
+    border-color: #16b978;
+    color: #1dc486;
+    font-weight: 650;
+}
+
+.cp-manage-account-name {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 680;
+    letter-spacing: -.035em;
+}
+
+.cp-manage-login-number {
+    padding: 0 0 7px;
+    border: 0;
+    border-bottom: 1px solid rgba(198, 205, 222, .2);
+    background: transparent;
+    color: #a4adbf;
+    font: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.cp-manage-login-number span {
+    margin-left: 5px;
+    font-size: 20px;
+}
+
+.cp-manage-login-number.is-copied {
+    color: #77dfb2;
+}
+
+.cp-manage-metrics {
+    display: grid;
+    gap: 12px;
+    margin: 39px 0 39px;
+}
+
+.cp-manage-metrics div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.cp-manage-metrics dt {
+    color: #9da7bb;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.cp-manage-metrics dd {
+    margin: 0;
+    color: #f7f8ff;
+    font-size: 17px;
+    font-weight: 680;
+    text-align: right;
+}
+
+.cp-manage-money-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0 0 28px;
+}
+
+.cp-manage-money-actions a {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    color: #f3f5fc;
+    font-size: 15px;
+    font-weight: 550;
+}
+
+.cp-manage-money-icon {
+    display: grid;
+    width: 66px;
+    height: 66px;
+    place-items: center;
+    border-radius: 50%;
+    background: #202b42;
+    color: #f5f7ff;
+    transition: background .16s ease, transform .16s ease;
+}
+
+.cp-manage-money-actions a:hover .cp-manage-money-icon {
+    transform: translateY(-2px);
+    background: #2b3853;
+}
+
+.cp-manage-money-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.cp-manage-options {
+    overflow: hidden;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: #1d2639;
+}
+
+.cp-manage-option {
+    display: flex;
+    width: 100%;
+    min-height: 68px;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(218, 224, 240, .08);
+    background: transparent;
+    color: #f1f3fa;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cp-manage-option:last-child {
+    border-bottom: 0;
+}
+
+.cp-manage-option:hover {
+    background: rgba(255, 255, 255, .035);
+}
+
+.cp-manage-option > svg,
+.cp-manage-close-account > svg {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 auto;
+    color: #f1f3fa;
+}
+
+.cp-manage-option > span:nth-child(2),
+.cp-manage-close-account > span:nth-child(2) {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 560;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cp-manage-option-chevron {
+    flex: 0 0 auto;
+    color: #a1aabe;
+    font-size: 27px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.cp-manage-current-leverage {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #354156;
+    color: #e7eaf3;
+    font-size: 12px;
+}
+
+.cp-manage-close-account {
+    display: flex;
+    width: 100%;
+    min-height: 54px;
+    align-items: center;
+    gap: 14px;
+    padding: 0 17px;
+    border-radius: 14px;
+    background: #1d2639;
+    color: #e85a66;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cp-manage-close-account > svg {
+    color: #e85a66;
+}
+
+.cp-manage-close-account > span:nth-child(2) {
+    color: #e85a66;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cp-manage-close-account .cp-manage-option-chevron {
+    color: #e85a66;
+}
+
+.cp-manage-add-account {
+    position: fixed;
+    z-index: 15;
+    right: max(24px, calc((100vw - 560px) / 2));
+    bottom: max(24px, calc(env(safe-area-inset-bottom) + 18px));
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border-radius: 50%;
+    background: #1769e8;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+    color: white;
+    font-size: 39px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.cp-manage-notice,
+.cp-manage-credential {
+    margin: 0 0 13px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 195, 91, .2);
+    border-radius: 12px;
+    background: rgba(255, 195, 91, .08);
+    color: #f3d9a1;
+    font-size: 12px;
+}
+
+.cp-manage-notice-success {
+    border-color: rgba(98, 215, 164, .2);
+    background: rgba(98, 215, 164, .08);
+    color: #9ce8c4;
+}
+
+.cp-manage-notice-error {
+    border-color: rgba(255, 107, 122, .22);
+    background: rgba(255, 107, 122, .08);
+    color: #ffabb4;
+}
+
+.cp-manage-credential {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-color: rgba(98, 215, 164, .2);
+    background: rgba(98, 215, 164, .08);
+    color: #9ce8c4;
+}
+
+.cp-manage-credential code {
+    overflow-wrap: anywhere;
+    color: #f7f8ff;
+}
+
+.cp-manage-panel-backdrop {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(3, 5, 13, .68);
+}
+
+.cp-manage-panel-backdrop[hidden] {
+    display: none;
+}
+
+.cp-manage-panel {
+    width: min(100%, 560px);
+    max-height: min(82vh, 720px);
+    overflow: auto;
+    padding: 22px;
+    border: 1px solid var(--cp-border);
+    border-radius: 20px 20px 8px 8px;
+    background: #171c2e;
+    box-shadow: 0 -12px 50px rgba(0, 0, 0, .3);
+}
+
+.cp-manage-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 15px;
+}
+
+.cp-manage-panel-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.cp-manage-panel-content > p {
+    margin: 0 0 16px;
+    color: var(--cp-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.cp-manage-panel-content form {
+    display: grid;
+    gap: 10px;
+}
+
+.cp-manage-panel-content label {
+    margin-top: 6px;
+    color: #d9dced;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cp-manage-panel-content input:not([type="checkbox"]),
+.cp-manage-panel-content select,
+.cp-manage-panel-content textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--cp-border);
+    border-radius: 10px;
+    outline: none;
+    background: #0c0f20;
+    color: var(--cp-text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.cp-manage-panel-content textarea {
+    resize: vertical;
+}
+
+.cp-manage-panel-content input:focus,
+.cp-manage-panel-content select:focus,
+.cp-manage-panel-content textarea:focus {
+    border-color: rgba(119, 89, 239, .7);
+}
+
+.cp-manage-panel-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 0 17px;
+    border-radius: 10px;
+    background: #1769e8;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.cp-manage-panel-danger {
+    background: #a63e50;
+}
+
+.cp-manage-login-details {
+    display: grid;
+    gap: 13px;
+}
+
+.cp-manage-login-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cp-manage-login-details dt {
+    color: var(--cp-muted);
+    font-size: 12px;
+}
+
+.cp-manage-login-details dd {
+    margin: 0;
+    color: var(--cp-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.cp-manage-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.5;
+}
+
+.cp-manage-confirm input {
+    margin-top: 2px;
+    accent-color: #1769e8;
+}
+
+.cp-manage-pending {
+    display: inline-flex;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: rgba(255, 195, 91, .1);
+    color: #f3d9a1;
+    font-size: 12px;
+}
+
+@media (min-width: 1024px) {
+    .cp-manage-page {
+        padding: 8px 20px 72px;
+    }
+
+    .cp-manage-panel-backdrop {
+        align-items: center;
+    }
+
+    .cp-manage-panel {
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .cp-manage-body .cp-header,
+    .cp-manage-body .cp-bottom-nav {
+        display: none;
+    }
+
+    .cp-manage-body .cp-content {
+        width: 100%;
+        padding: 0;
+    }
+
+    .cp-manage-page {
+        width: 100%;
+        min-height: 100vh;
+        padding: 20px 24px 70px;
+    }
+
+    .cp-manage-header {
+        margin-bottom: 27px;
+    }
+
+    .cp-manage-account-select-wrap {
+        min-height: 52px;
+        margin-bottom: 31px;
+    }
+
+    .cp-manage-metrics {
+        gap: 10px;
+        margin-top: 35px;
+        margin-bottom: 36px;
+    }
+
+    .cp-manage-metrics dt,
+    .cp-manage-metrics dd {
+        font-size: 16px;
+    }
+
+    .cp-manage-money-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .cp-manage-options {
+        border-radius: 15px;
+    }
+
+    .cp-manage-option {
+        min-height: 64px;
+        gap: 13px;
+        padding: 0 16px;
+    }
+
+    .cp-manage-option > span:nth-child(2),
+    .cp-manage-close-account > span:nth-child(2) {
+        font-size: 13px;
+    }
+
+    .cp-manage-add-account {
+        right: 18px;
+        bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+    }
+}

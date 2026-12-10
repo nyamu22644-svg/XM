@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Orfinex</string>
+    <string name="title_activity_main">Orfinex</string>
+    <string name="package_name">com.orfinex.customerportal</string>
+    <string name="custom_url_scheme">com.orfinex.customerportal</string>
+</resources>

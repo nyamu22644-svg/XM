@@ -1,0 +1,515 @@
+.cp-settings-body {
+    min-width: 320px;
+    overflow-x: hidden;
+    background: #0f172a;
+    color: #f7f8fc;
+}
+
+html:has(body.cp-settings-body) {
+    scrollbar-width: none;
+}
+
+html:has(body.cp-settings-body)::-webkit-scrollbar {
+    display: none;
+}
+
+.cp-settings-body .cp-shell {
+    display: block;
+    min-height: 100vh;
+}
+
+.cp-settings-body .cp-rail,
+.cp-settings-body .cp-header,
+.cp-settings-body .cp-bottom-nav {
+    display: none !important;
+}
+
+.cp-settings-body .cp-main {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.cp-settings-body .cp-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cp-settings-screen {
+    width: 100%;
+    max-width: 720px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 128px clamp(22px, 6.4vw, 46px) 48px;
+}
+
+.cp-settings-topbar {
+    position: relative;
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cp-settings-topbar > a {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    color: #f7f8fc;
+}
+
+.cp-settings-topbar > a svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+}
+
+.cp-settings-topbar > a:last-child svg {
+    width: 38px;
+    height: 38px;
+}
+
+.cp-settings-topbar-centered h1 {
+    position: absolute;
+    left: 50%;
+    margin: 0;
+    color: #f7f8fc;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.cp-settings-page-title {
+    margin: 72px 0 0;
+    color: #f7f8fc;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cp-settings-section {
+    margin-top: 72px;
+}
+
+.cp-settings-section + .cp-settings-section {
+    margin-top: 68px;
+}
+
+.cp-settings-section h2 {
+    margin: 0;
+    color: #f7f8fc;
+    font-size: 30px;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.cp-settings-list {
+    overflow: hidden;
+    margin-top: 16px;
+    border-radius: 24px;
+    background: #202a3d;
+}
+
+.cp-settings-list > a,
+.cp-settings-list-item {
+    position: relative;
+    display: grid;
+    min-height: 96px;
+    grid-template-columns: 42px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 20px;
+    padding: 0 44px;
+    color: #f3f5fa;
+}
+
+.cp-settings-list > a + a::before,
+.cp-settings-list-item + .cp-settings-list-item::before,
+.cp-settings-list > a + .cp-settings-list-item::before,
+.cp-settings-list-item + a::before {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 112px;
+    height: 1px;
+    background: #354054;
+    content: "";
+}
+
+.cp-settings-list > a > svg:first-child,
+.cp-settings-list-item > svg:first-child {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.cp-settings-list > a > span,
+.cp-settings-list-item > span {
+    min-width: 0;
+    font-size: 28px;
+    font-weight: 550;
+    line-height: 1.25;
+}
+
+.cp-settings-list .cp-settings-chevron {
+    width: 32px;
+    height: 32px;
+    justify-self: end;
+    fill: none;
+    stroke: #9aa5b7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.4;
+}
+
+.cp-personal-information-list {
+    margin-top: 52px;
+}
+
+.cp-personal-details-screen {
+    padding-top: 128px;
+}
+
+.cp-personal-details-avatar {
+    position: relative;
+    display: grid;
+    width: 240px;
+    height: 240px;
+    place-items: center;
+    margin: 72px auto 0;
+}
+
+.cp-personal-details-avatar svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cp-personal-details-avatar > span {
+    position: relative;
+    color: #fff;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.cp-personal-details-section {
+    margin-top: 56px;
+}
+
+.cp-personal-details-section + .cp-personal-details-section {
+    margin-top: 64px;
+}
+
+.cp-personal-details-section h2 {
+    margin: 0;
+    color: #f7f8fc;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.cp-personal-details-card {
+    margin-top: 12px;
+    padding: 32px;
+    border-radius: 24px;
+    background: #202a3d;
+}
+
+.cp-personal-details-section:first-of-type {
+    margin-top: 56px;
+}
+
+.cp-personal-details-section:first-of-type .cp-personal-details-card {
+    margin-top: 12px;
+}
+
+.cp-personal-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.cp-personal-detail-row + .cp-personal-detail-row {
+    margin-top: 16px;
+}
+
+.cp-personal-detail-row > span,
+.cp-personal-detail-row > div > span {
+    display: block;
+    color: #7f8b9e;
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.cp-personal-detail-row > strong,
+.cp-personal-detail-row > div > strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #f3f5fa;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.cp-personal-detail-name {
+    text-transform: uppercase;
+}
+
+.cp-phone-detail-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.cp-phone-detail-row > div {
+    min-width: 0;
+}
+
+.cp-personal-verified {
+    flex: 0 0 auto;
+    padding: 5px 12px;
+    border-radius: 12px;
+    background: #063e2e;
+    color: #21b875 !important;
+    font-size: 25px !important;
+    font-weight: 600;
+    line-height: 1.2 !important;
+}
+
+.cp-profile-id-card {
+    margin-top: 48px;
+}
+
+.cp-profile-id-value {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cp-profile-id-value button {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    color: #f3f5fa;
+    cursor: pointer;
+}
+
+.cp-profile-id-value button svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.cp-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 540px) {
+    .cp-settings-screen,
+    .cp-personal-details-screen {
+        padding: 66px clamp(22px, 6.4vw, 46px) 23px;
+    }
+
+    .cp-settings-topbar {
+        min-height: 24px;
+    }
+
+    .cp-settings-topbar > a {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+    }
+
+    .cp-settings-topbar > a svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .cp-settings-topbar > a:last-child svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .cp-settings-topbar-centered h1 {
+        font-size: 22px;
+    }
+
+    .cp-settings-page-title {
+        margin-top: 34px;
+        font-size: 20px;
+    }
+
+    .cp-settings-section {
+        margin-top: 36px;
+    }
+
+    .cp-settings-section + .cp-settings-section {
+        margin-top: 34px;
+    }
+
+    .cp-settings-section h2 {
+        font-size: 15px;
+    }
+
+    .cp-settings-list {
+        margin-top: 12px;
+        border-radius: 12px;
+    }
+
+    .cp-settings-list > a,
+    .cp-settings-list-item {
+        min-height: 48px;
+        grid-template-columns: 21px minmax(0, 1fr) 15px;
+        gap: 10px;
+        padding: 0 22px;
+    }
+
+    .cp-settings-list > a + a::before,
+    .cp-settings-list-item + .cp-settings-list-item::before,
+    .cp-settings-list > a + .cp-settings-list-item::before,
+    .cp-settings-list-item + a::before {
+        left: 56px;
+    }
+
+    .cp-settings-list > a > svg:first-child,
+    .cp-settings-list-item > svg:first-child {
+        width: 20px;
+        height: 20px;
+    }
+
+    .cp-settings-list > a > span,
+    .cp-settings-list-item > span {
+        font-size: 13px;
+    }
+
+    .cp-settings-list .cp-settings-chevron {
+        width: 16px;
+        height: 16px;
+    }
+
+    .cp-personal-information-list {
+        margin-top: 26px;
+    }
+
+    .cp-personal-details-avatar {
+        width: 120px;
+        height: 120px;
+        margin-top: 34px;
+    }
+
+    .cp-personal-details-avatar > span {
+        font-size: 36px;
+    }
+
+    .cp-personal-details-section,
+    .cp-personal-details-section:first-of-type {
+        margin-top: 28px;
+    }
+
+    .cp-personal-details-section + .cp-personal-details-section {
+        margin-top: 32px;
+    }
+
+    .cp-personal-details-section h2 {
+        font-size: 16px;
+    }
+
+    .cp-personal-details-card,
+    .cp-personal-details-section:first-of-type .cp-personal-details-card {
+        margin-top: 7px;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .cp-personal-details-section:first-of-type .cp-personal-details-card {
+        margin-top: 11px;
+    }
+
+    .cp-personal-details-section + .cp-personal-details-section .cp-personal-details-card {
+        margin-top: 9px;
+    }
+
+    .cp-contact-details-card {
+        padding-bottom: 19px;
+    }
+
+    .cp-personal-detail-row {
+        gap: 4px;
+    }
+
+    .cp-personal-detail-row + .cp-personal-detail-row {
+        margin-top: 8px;
+    }
+
+    .cp-personal-detail-row > span,
+    .cp-personal-detail-row > div > span {
+        font-size: 14px;
+    }
+
+    .cp-personal-detail-row > strong,
+    .cp-personal-detail-row > div > strong {
+        font-size: 17px;
+    }
+
+    .cp-phone-detail-row {
+        gap: 8px;
+    }
+
+    .cp-personal-verified {
+        padding: 3px 6px;
+        border-radius: 6px;
+        font-size: 12px !important;
+    }
+
+    .cp-profile-id-card {
+        margin-top: 24px;
+    }
+
+    .cp-profile-id-value {
+        gap: 8px;
+    }
+
+    .cp-profile-id-value button {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+    }
+
+    .cp-profile-id-value button svg {
+        width: 20px;
+        height: 20px;
+    }
+}

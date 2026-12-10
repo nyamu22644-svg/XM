@@ -1,0 +1,12 @@
+{
+  "appId": "com.orfinex.customerportal",
+  "appName": "Orfinex",
+  "webDir": "public",
+  "server": {
+    "url": "https://customer-portal-production-dda97425.up.railway.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

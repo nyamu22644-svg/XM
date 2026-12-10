@@ -1,0 +1,480 @@
+.cp-profile-body {
+    --cp-mobile-zoom: 1;
+    width: auto;
+    min-width: 320px;
+    min-height: 100vh;
+    zoom: 1;
+    background: #0f172a;
+    color: #f7f8fc;
+}
+.cp-profile-body .cp-shell {
+    display: block;
+    min-height: 100vh;
+}
+
+.cp-profile-body .cp-rail,
+.cp-profile-body .cp-header,
+.cp-profile-body .cp-bottom-nav {
+    display: none !important;
+}
+
+.cp-profile-body .cp-main {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+}
+
+.cp-profile-body .cp-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cp-profile-page {
+    width: 100%;
+    max-width: 720px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: clamp(66px, 8.68vw, 128px) clamp(22px, 6.4vw, 46px) clamp(23px, 3.25vw, 48px);
+}
+
+.cp-profile-header {
+    display: flex;
+    min-height: clamp(24px, 3.25vw, 48px);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cp-profile-header h1 {
+    margin: 0;
+    color: #f7f8fc;
+    font-size: clamp(20px, 2.71vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cp-profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(21px, 2.85vw, 42px);
+}
+
+.cp-profile-header-actions a {
+    display: grid;
+    width: clamp(24px, 3.25vw, 48px);
+    height: clamp(24px, 3.25vw, 48px);
+    place-items: center;
+    color: #f7f8fc;
+}
+
+.cp-profile-header-actions svg {
+    width: clamp(20px, 2.71vw, 40px);
+    height: clamp(20px, 2.71vw, 40px);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+}
+
+.cp-profile-header-actions a:last-child svg {
+    width: clamp(20px, 2.58vw, 38px);
+    height: clamp(20px, 2.58vw, 38px);
+}
+
+.cp-profile-identity {
+    display: flex;
+    min-height: clamp(48px, 6.51vw, 96px);
+    align-items: center;
+    gap: clamp(12px, 1.63vw, 24px);
+    margin-top: clamp(45px, 6.51vw, 96px);
+}
+
+.cp-profile-avatar {
+    display: grid;
+    width: clamp(48px, 6.51vw, 96px);
+    height: clamp(48px, 6.51vw, 96px);
+    flex: 0 0 clamp(48px, 6.51vw, 96px);
+    place-items: center;
+    border-radius: 50%;
+    background: #65b9f1;
+    color: #fff;
+    font-size: clamp(15px, 2.03vw, 30px);
+    font-weight: 700;
+}
+
+.cp-profile-identity-copy {
+    min-width: 0;
+}
+
+.cp-profile-identity-copy p {
+    margin: 0 0 5px;
+    color: #f3f5fa;
+    font-size: clamp(20px, 2.71vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.cp-profile-identity-copy strong {
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.cp-profile-identity-copy > span {
+    display: block;
+    overflow: hidden;
+    color: #9aa5b7;
+    font-size: clamp(14px, 1.97vw, 29px);
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cp-profile-rank {
+    min-height: clamp(93px, 12.61vw, 186px);
+    margin-top: clamp(26px, 3.53vw, 52px);
+    padding: clamp(12px, 1.63vw, 24px) clamp(12px, 1.7vw, 25px) clamp(10px, 1.36vw, 20px);
+    border: clamp(1px, 0.136vw, 2px) solid #465066;
+    border-radius: clamp(11px, 1.49vw, 22px);
+}
+
+.cp-profile-rank-head {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(9px, 1.22vw, 18px);
+}
+
+.cp-profile-rank-head > div {
+    display: grid;
+    gap: clamp(3px, 0.34vw, 5px);
+}
+
+.cp-profile-label {
+    color: #79869a;
+    font-size: clamp(10px, 1.42vw, 21px);
+    line-height: 1.25;
+}
+
+.cp-profile-rank-head strong {
+    color: #f3f5fa;
+    font-size: clamp(14px, 1.9vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.cp-profile-volume {
+    text-align: right;
+}
+
+.cp-profile-volume strong > span {
+    color: #a4afbf;
+    font-weight: 400;
+}
+
+.cp-profile-rank-progress {
+    display: flex;
+    align-items: center;
+    gap: clamp(11px, 1.49vw, 22px);
+    margin-top: clamp(13px, 1.83vw, 27px);
+}
+
+.cp-profile-medal {
+    display: block;
+    width: clamp(21px, 2.85vw, 42px);
+    height: clamp(21px, 2.85vw, 42px);
+    flex: 0 0 clamp(21px, 2.85vw, 42px);
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 35%));
+}
+
+.cp-profile-medal svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.cp-medal-ribbon,
+.cp-medal-shield,
+.cp-medal-star {
+    stroke-linejoin: round;
+}
+
+.cp-profile-medal--bronze .cp-medal-ribbon {
+    fill: #a75437;
+    stroke: #e4a06d;
+    stroke-width: 1;
+}
+
+.cp-profile-medal--bronze .cp-medal-shield {
+    fill: #b87542;
+    stroke: #e8bd7e;
+    stroke-width: 1.2;
+}
+
+.cp-profile-medal--bronze .cp-medal-star {
+    fill: #263345;
+    stroke: #f5dfb0;
+    stroke-width: 1;
+}
+
+.cp-profile-medal--silver .cp-medal-ribbon {
+    fill: #858991;
+    stroke: #d7d9de;
+    stroke-width: 1;
+}
+
+.cp-profile-medal--silver .cp-medal-shield {
+    fill: #aeb1b8;
+    stroke: #e8e9eb;
+    stroke-width: 1.2;
+}
+
+.cp-profile-medal--silver .cp-medal-star {
+    fill: #263345;
+    stroke: #f6f7f8;
+    stroke-width: 1;
+}
+
+.cp-profile-medal--gold .cp-medal-ribbon {
+    fill: #ac7132;
+    stroke: #f4d06f;
+    stroke-width: 1;
+}
+
+.cp-profile-medal--gold .cp-medal-shield {
+    fill: #d29d35;
+    stroke: #ffe28a;
+    stroke-width: 1.2;
+}
+
+.cp-profile-medal--gold .cp-medal-star {
+    fill: #46341b;
+    stroke: #fff0b6;
+    stroke-width: 1;
+}
+
+.cp-profile-medal--platinum .cp-medal-ribbon {
+    fill: #64828b;
+    stroke: #c9e6ed;
+    stroke-width: 1;
+}
+
+.cp-profile-medal--platinum .cp-medal-shield {
+    fill: #a4c4cc;
+    stroke: #e2f5f8;
+    stroke-width: 1.2;
+}
+
+.cp-profile-medal--platinum .cp-medal-star {
+    fill: #263c43;
+    stroke: #f4ffff;
+    stroke-width: 1;
+}
+
+.cp-profile-progress-track {
+    height: clamp(8px, 1.085vw, 16px);
+    flex: 1;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #364155;
+}
+
+.cp-profile-progress-track i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #66b9f1;
+}
+
+.cp-profile-divider {
+    height: 1px;
+    margin: clamp(24px, 3.32vw, 49px) 0 clamp(24px, 3.25vw, 48px);
+    background: #202a3c;
+}
+
+.cp-profile-verification {
+    display: grid;
+    min-height: clamp(76px, 10.3vw, 152px);
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    padding: clamp(11px, 1.49vw, 22px) clamp(12px, 1.63vw, 24px);
+    border-radius: clamp(12px, 1.63vw, 24px);
+    background: #202a3d;
+    color: #7c8799;
+    text-decoration: none;
+}
+
+.cp-profile-verification svg {
+    width: clamp(19px, 2.58vw, 38px);
+    height: clamp(19px, 2.58vw, 38px);
+    grid-column: 1;
+    grid-row: 1;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.cp-profile-verification > span {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: clamp(14px, 1.9vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.cp-profile-verification > strong {
+    grid-column: 2;
+    grid-row: 2;
+    padding: clamp(3px, 0.34vw, 5px) clamp(6px, 0.81vw, 12px);
+    border-radius: clamp(6px, 0.81vw, 12px);
+    font-size: clamp(12px, 1.7vw, 25px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.cp-profile-verification > strong.is-verified {
+    background: #063e2e;
+    color: #21b875;
+}
+
+.cp-profile-verification > strong.is-unverified {
+    background: #55342d;
+    color: #ff9a76;
+}
+
+.cp-profile-menu {
+    overflow: hidden;
+    border-radius: clamp(12px, 1.63vw, 24px);
+    background: #202a3d;
+}
+
+.cp-profile-menu > a {
+    display: grid;
+    min-height: clamp(48px, 6.51vw, 96px);
+    grid-template-columns: clamp(21px, 2.85vw, 42px) 1fr clamp(15px, 2.03vw, 30px);
+    align-items: center;
+    gap: clamp(10px, 1.36vw, 20px);
+    padding: 0 clamp(22px, 2.98vw, 44px);
+    color: #f3f5fa;
+    text-decoration: none;
+}
+
+.cp-profile-menu > a + a::before {
+    position: absolute;
+    height: 1px;
+    right: 0;
+    bottom: 0;
+    left: clamp(56px, 7.59vw, 112px);
+    background: #354054;
+    content: "";
+}
+
+.cp-profile-menu > a {
+    position: relative;
+}
+
+.cp-profile-menu > a > svg:first-child {
+    width: clamp(20px, 2.71vw, 40px);
+    height: clamp(20px, 2.71vw, 40px);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.cp-profile-menu > a > span {
+    font-size: clamp(13px, 1.83vw, 27px);
+    font-weight: 550;
+    line-height: 1.25;
+}
+
+.cp-profile-menu .cp-profile-chevron {
+    width: clamp(16px, 2.17vw, 32px);
+    height: clamp(16px, 2.17vw, 32px);
+    justify-self: end;
+    fill: none;
+    stroke: #9aa5b7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.4;
+}
+
+.cp-profile-signout {
+    margin: clamp(25px, 3.39vw, 50px) 0 0;
+}
+
+.cp-profile-signout button {
+    display: flex;
+    width: 100%;
+    min-height: clamp(47px, 6.37vw, 94px);
+    align-items: center;
+    gap: clamp(11px, 1.49vw, 22px);
+    padding: 0 clamp(16px, 2.1vw, 31px);
+    border: 0;
+    border-radius: clamp(12px, 1.63vw, 24px);
+    background: #202a3d;
+    color: #f04e50;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cp-profile-signout svg {
+    width: clamp(20px, 2.64vw, 39px);
+    height: clamp(20px, 2.64vw, 39px);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.9;
+}
+
+.cp-profile-signout span {
+    font-size: clamp(14px, 1.9vw, 28px);
+    font-weight: 500;
+}
+
+.cp-profile-feedback {
+    display: grid;
+    min-height: clamp(65px, 8.81vw, 130px);
+    grid-template-columns: clamp(15px, 2.03vw, 30px) 1fr clamp(12px, 1.63vw, 24px);
+    align-items: center;
+    gap: clamp(8px, 1.085vw, 16px);
+    margin-top: clamp(25px, 3.39vw, 50px);
+    padding: clamp(9px, 1.15vw, 17px) clamp(9px, 1.63vw, 24px);
+    border-radius: clamp(12px, 1.63vw, 24px);
+    background: #ded5ff;
+    color: #080a10;
+    text-decoration: none;
+}
+
+.cp-profile-feedback > svg:first-child {
+    width: clamp(15px, 1.9vw, 28px);
+    height: clamp(15px, 1.9vw, 28px);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.cp-profile-feedback > span {
+    font-size: clamp(13px, 1.83vw, 27px);
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.cp-profile-feedback .cp-profile-chevron {
+    width: clamp(14px, 1.9vw, 28px);
+    height: clamp(14px, 1.9vw, 28px);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}

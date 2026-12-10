@@ -1,0 +1,728 @@
+.xm-auth-layout {
+    --xm-auth-font: Inter, Arial, sans-serif;
+    font-family: var(--xm-auth-font);
+}
+
+.xm-auth-layout .loginwrapper {
+    min-height: 100vh;
+    overflow: visible;
+    background: #19243a;
+}
+
+.xm-auth-layout .lg-inner-column {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+.xm-auth-layout .left-column,
+.xm-auth-layout .auth-header,
+.xm-auth-layout .mobile-logo,
+.xm-auth-layout .auth-footer {
+    display: none !important;
+}
+
+.xm-auth-layout .right-column {
+    display: flex;
+    min-height: 100vh;
+    flex: 1 1 100%;
+}
+
+.xm-auth-layout .right-column > .inner-content {
+    width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+    padding: 28px 16px;
+    background: transparent !important;
+}
+
+.xm-auth-layout .right-column .w-full.max-w-lg {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.xm-auth-screen {
+    display: grid;
+    min-height: calc(100vh - 56px);
+    place-items: center;
+}
+
+.xm-auth-card {
+    width: min(100%, 528px);
+    padding: 34px;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.xm-login-card {
+    background: #0f172a;
+    color: #f7f9fc;
+}
+
+.xm-auth-header {
+    display: flex;
+    min-height: 26px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.xm-login-card .xm-auth-header {
+    margin-bottom: 44px;
+}
+
+.xm-auth-logo {
+    display: inline-flex;
+    max-width: 90px;
+    height: 32px;
+    align-items: center;
+}
+
+.xm-auth-logo img {
+    display: block;
+    max-width: 100%;
+    max-height: 32px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.xm-auth-tools {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.xm-auth-tool,
+.xm-auth-language {
+    position: relative;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: #d3dae7;
+}
+
+.xm-auth-tool svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.xm-auth-language-current {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    overflow: hidden;
+    place-items: center;
+    border-radius: 50%;
+    color: #d3dae7;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.xm-auth-language-current svg {
+    width: 34px;
+    height: 34px;
+}
+
+.xm-auth-language select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.xm-auth-title {
+    margin: 0;
+    color: inherit;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.xm-auth-switch {
+    margin: 14px 0 28px;
+    color: #99a6ba;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.xm-auth-switch a,
+.xm-auth-forgot,
+.xm-referral-toggle {
+    color: #1677f9;
+    font-weight: 550;
+    text-decoration: none;
+}
+
+.xm-auth-form {
+    display: grid;
+    gap: 16px;
+}
+
+.xm-auth-field {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 68px;
+    align-items: center;
+    border: 1px solid #334056;
+    border-radius: 14px;
+    background: transparent;
+}
+
+.xm-auth-field:focus-within {
+    border-color: #7d8ca5;
+}
+
+.xm-auth-field input {
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
+    border: 0;
+    outline: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: #f5f7fb;
+    font: inherit;
+    font-size: 18px;
+}
+
+.xm-auth-field input::placeholder {
+    color: #9ba8bb;
+    opacity: 1;
+}
+
+.xm-auth-password-field input {
+    padding-right: 48px;
+}
+
+.xm-password-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    width: 44px;
+    height: 100%;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #9ba8bb;
+    cursor: pointer;
+}
+
+.xm-password-toggle iconify-icon {
+    font-size: 26px;
+}
+
+.xm-auth-forgot {
+    width: fit-content;
+    margin-top: 6px;
+    font-size: 18px;
+}
+
+.xm-auth-submit {
+    display: grid;
+    width: 100%;
+    min-height: 68px;
+    place-items: center;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 14px;
+    background: #1672ed;
+    color: #fff;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.xm-auth-submit:hover {
+    background: #0867e4;
+}
+
+.xm-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 16px;
+    color: #9ba8bb;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.xm-auth-divider::before,
+.xm-auth-divider::after {
+    height: 1px;
+    flex: 1;
+    background: #465267;
+    content: "";
+}
+
+.xm-auth-socials {
+    display: grid;
+    gap: 9px;
+}
+
+.xm-auth-social {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 10px;
+    background: #303b51;
+    color: #f8f9fc;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.xm-google-mark {
+    color: #4285f4;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.xm-auth-errors,
+.xm-auth-success {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid rgba(249, 112, 112, .35);
+    border-radius: 9px;
+    background: rgba(249, 112, 112, .1);
+    color: #ffc1c1;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.xm-auth-errors p {
+    margin: 0;
+}
+
+.xm-auth-errors p + p {
+    margin-top: 4px;
+}
+
+.xm-auth-success {
+    border-color: rgba(52, 211, 153, .3);
+    background: rgba(52, 211, 153, .1);
+    color: #b7f7da;
+}
+
+.xm-auth-register {
+    background: #eff4f9;
+    color: #111827;
+}
+
+.xm-auth-register .loginwrapper,
+.xm-auth-register .right-column > .inner-content {
+    background: #eff4f9 !important;
+}
+
+.xm-register-screen {
+    display: block;
+    min-height: calc(100vh - 56px);
+    padding: 0 0 72px;
+}
+
+.xm-register-card {
+    margin: 0 auto;
+    padding: 48px 34px 34px;
+    background: #fff;
+    color: #101827;
+}
+
+.xm-register-card .xm-auth-header {
+    margin-bottom: 32px;
+}
+
+.xm-register-promo {
+    position: relative;
+    display: flex;
+    min-height: 112px;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 24px;
+    padding: 13px;
+    border-radius: 9px;
+    background:
+        radial-gradient(ellipse at 87% 48%, rgba(116, 145, 169, .46), transparent 37%),
+        linear-gradient(110deg, #030405 0%, #111a28 58%, #233344 100%);
+    color: #fff;
+    text-decoration: none;
+}
+
+.xm-register-promo > span {
+    z-index: 1;
+    display: grid;
+    width: 74%;
+    gap: 4px;
+}
+
+.xm-register-promo strong,
+.xm-register-promo span span {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.xm-register-card .xm-auth-title {
+    font-size: 28px;
+}
+
+.xm-register-card .xm-auth-switch {
+    margin: 32px 0 16px;
+}
+
+.xm-register-card .xm-auth-switch a {
+    font-weight: 700;
+}
+
+.xm-register-form {
+    gap: 16px;
+}
+
+.xm-register-form .xm-auth-field {
+    height: 68px;
+    border-color: #e0e6ee;
+    border-radius: 14px;
+    box-shadow: 0 2px 4px rgba(27, 44, 72, .06);
+    background: #fff;
+}
+
+.xm-register-form .xm-auth-field input {
+    color: #111827;
+}
+
+.xm-register-form .xm-auth-field input::placeholder {
+    color: #728198;
+}
+
+.xm-register-form .xm-password-toggle {
+    color: #728198;
+}
+
+.xm-auth-country {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 13px;
+    border: 1px solid #e0e6ee;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(27, 44, 72, .06);
+}
+
+.xm-auth-country-flag {
+    display: grid;
+    width: 23px;
+    flex: 0 0 23px;
+    place-items: center;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.xm-auth-country-copy {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    gap: 1px;
+}
+
+.xm-auth-country-copy > span {
+    color: #8794a8;
+    font-size: 15px;
+    line-height: 1.1;
+}
+
+.xm-auth-country select {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #101827;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 650;
+    appearance: none;
+}
+
+.xm-auth-country > svg {
+    width: 18px;
+    height: 18px;
+    color: #111827;
+    stroke-width: 2;
+}
+
+.xm-referral {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    color: #111827;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.xm-referral-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.xm-referral input {
+    width: 100%;
+    height: 58px;
+    padding: 0 13px;
+    border: 1px solid #e0e6ee;
+    border-radius: 10px;
+    color: #111827;
+    font: inherit;
+}
+
+.xm-referral input.is-hidden {
+    display: none;
+}
+
+.xm-auth-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #111827;
+    font-size: 18px;
+    line-height: 1.43;
+}
+
+.xm-auth-consent input {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    margin: 2px 0 0;
+    accent-color: #1672ed;
+}
+
+.xm-auth-consent a,
+.xm-register-legal a {
+    color: #086df3;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.xm-legal-consent {
+    margin-top: 1px;
+}
+
+.xm-register-form .xm-auth-submit {
+    margin-top: 10px;
+}
+
+.xm-register-legal {
+    margin: 32px 0 0;
+    color: #75849a;
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+.xm-register-legal a {
+    color: #086df3;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.xm-auth-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 14px 34px;
+    width: 100%;
+    max-width: none;
+    margin: 28px 0 0;
+    padding: 60px 34px 0;
+    background: #e3e9f1;
+}
+
+.xm-auth-footer-links a,
+.xm-auth-footer-links span {
+    color: #1672ed;
+    font-size: 18px;
+    font-weight: 550;
+    text-decoration: none;
+}
+
+.xm-auth-legal-footer {
+    min-height: 160px;
+    padding: 0 34px 30px;
+    background: #e3e9f1;
+    color: #718198;
+}
+
+.xm-auth-legal-footer p {
+    margin: 42px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.xm-risk-warning {
+    position: fixed;
+    z-index: 50;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    min-height: 78px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 22px;
+    border-top: 1px solid #dfe5ec;
+    background: rgba(255, 255, 255, .98);
+    color: #718198;
+}
+
+.xm-risk-warning p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.xm-risk-warning strong {
+    color: #48566b;
+}
+
+.xm-risk-warning a {
+    color: #086df3;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.xm-risk-dismiss {
+    flex: 0 0 auto;
+    padding: 0 2px;
+    background: transparent;
+    color: #748197;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+    .xm-register-screen {
+        padding-top: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .xm-auth-layout .right-column > .inner-content {
+        padding: 0 15px;
+    }
+
+    .xm-auth-screen {
+        min-height: 100vh;
+    }
+
+    .xm-auth-card {
+        padding: 22px 23px;
+    }
+
+    .xm-register-screen {
+        padding: 0 0 90px;
+    }
+
+    .xm-register-card {
+        padding: 22px 23px 24px;
+    }
+
+    .xm-risk-warning {
+        padding: 11px 13px;
+    }
+
+    .xm-risk-warning p {
+        font-size: 12px;
+    }
+
+    .xm-auth-footer-links {
+        padding: 30px 23px 0;
+    }
+
+    .xm-auth-legal-footer {
+        padding: 0 23px 24px;
+    }
+
+    .xm-auth-legal-footer p {
+        margin-top: 30px;
+        font-size: 14px;
+    }
+}
+
+.xm-register-form .xm-auth-submit:disabled {
+    border: 1px solid #dfe5ec;
+    background: #f3f5f8;
+    color: #9ba8bb;
+    cursor: not-allowed;
+}
+
+/* XM mobile entry screens: reference dimensions are based on the 360 px app viewport. */
+.xm-auth-layout .loginwrapper,
+.xm-auth-register .loginwrapper,
+.xm-auth-register .right-column > .inner-content { background: #0d172b !important; }
+
+.xm-auth-layout .right-column > .inner-content { padding: 0; }
+.xm-auth-screen { min-height: 100vh; }
+.xm-auth-card { width: min(100%, 480px); min-height: 100vh; padding: 24px; }
+.xm-login-card { display: flex; flex-direction: column; background: #0d172b; }
+.xm-auth-register { background: #0d172b; color: #f7f9fc; }
+.xm-register-card { margin: 0 auto; background: #0d172b; color: #f7f9fc; }
+
+.xm-auth-header { position: relative; display: grid; min-height: 42px; grid-template-columns: 42px 1fr auto; margin-bottom: 38px; }
+.xm-login-card .xm-auth-header { margin-bottom: 38px; }
+.xm-register-card .xm-auth-header { margin-bottom: 32px; }
+.xm-auth-back { display: grid; width: 42px; height: 42px; padding: 0; place-items: center; border: 0; background: transparent; color: #f8f9fb; cursor: pointer; }
+.xm-auth-back svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.xm-auth-logo { position: absolute; top: 3px; left: 50%; max-width: 102px; height: 36px; transform: translateX(-50%); }
+.xm-auth-logo img { max-height: 36px; }
+.xm-auth-tools { grid-column: 3; }
+
+.xm-auth-title,
+.xm-register-card .xm-auth-title { font-size: 29px; }
+.xm-auth-switch { margin: 14px 0 38px; font-size: 18px; }
+.xm-register-card .xm-auth-switch { margin: 32px 0 25px; }
+.xm-auth-field,
+.xm-register-form .xm-auth-field { height: 63px; border-color: #334056; border-radius: 13px; box-shadow: none; background: transparent; }
+.xm-auth-field input { font-size: 17px; }
+.xm-register-form .xm-auth-field input { color: #f7f9fc; }
+.xm-register-form .xm-auth-field input::placeholder { color: #9ba8bb; }
+.xm-password-toggle svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.xm-auth-forgot { font-size: 17px; }
+.xm-auth-submit { min-height: 63px; border-radius: 13px; font-size: 18px; }
+.xm-login-card .xm-auth-form { display: flex; flex: 1; flex-direction: column; gap: 16px; }
+.xm-login-card .xm-auth-submit { margin-top: auto; }
+.xm-auth-divider { margin: 33px 0 16px; font-size: 18px; }
+.xm-auth-social { min-height: 63px; font-size: 18px; }
+
+.xm-auth-country { min-height: 63px; border-color: #f7f9fc; background: transparent; box-shadow: none; }
+.xm-auth-country-copy > span { color: #9ba8bb; }
+.xm-auth-country select { color: #f7f9fc; }
+.xm-auth-country > svg { color: #f7f9fc; }
+.xm-register-form .xm-password-toggle,
+.xm-referral,
+.xm-auth-consent { color: #f7f9fc; }
+
+@media (max-width: 480px) {
+    .xm-auth-layout .right-column > .inner-content { padding: 0; }
+    .xm-auth-card,
+    .xm-register-card { padding: 24px; }
+}

@@ -1,0 +1,332 @@
+.cp-more-body {
+    --cp-bg: #10192b;
+    --cp-surface: #18243a;
+    --cp-text: #f5f7fb;
+    --cp-muted: #9da9bd;
+    background: var(--cp-bg);
+    font-family: Roboto, "Arial", sans-serif;
+}
+
+.cp-more-body .cp-header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    min-height: 82px;
+    padding: 14px 19px;
+    border: 0;
+    background: var(--cp-bg);
+}
+
+.cp-more-page-title {
+    margin: 0;
+    color: #f5f7fb;
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.cp-more-body .cp-header-actions {
+    gap: 17px;
+}
+
+.cp-more-body .cp-icon-button,
+.cp-more-body .cp-profile-button {
+    width: 31px;
+    height: 36px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #aab4c7;
+}
+
+.cp-more-body .cp-icon-button svg,
+.cp-more-body .cp-profile-button svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.8;
+}
+
+.cp-more-body .cp-content {
+    width: min(100%, 470px);
+    padding: 10px 19px calc(88px + env(safe-area-inset-bottom));
+}
+
+.cp-more-page {
+    width: 100%;
+}
+
+.cp-more-promotions {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    margin: 0 -19px 19px;
+    padding: 0 19px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+}
+
+.cp-more-promotions::-webkit-scrollbar,
+.cp-more-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.cp-more-promo-card {
+    position: relative;
+    display: flex;
+    min-width: calc(100% - 24px);
+    min-height: 137px;
+    flex: 0 0 calc(100% - 24px);
+    align-items: flex-start;
+    overflow: hidden;
+    padding: 21px 23px;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 82% 55%, rgba(181, 81, 255, .48), transparent 36%),
+        linear-gradient(112deg, #21005d 0%, #3b087d 54%, #581bb1 100%);
+    color: #fff;
+    scroll-snap-align: start;
+}
+
+.cp-more-promo-copy {
+    z-index: 1;
+    display: grid;
+    width: 66%;
+    gap: 11px;
+    align-content: start;
+}
+
+.cp-more-promo-copy strong {
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.cp-more-promo-copy span {
+    max-width: 235px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cp-more-trophy {
+    position: absolute;
+    right: 12px;
+    bottom: 4px;
+    width: 118px;
+    height: 106px;
+    overflow: visible;
+    filter: drop-shadow(0 7px 8px rgba(0, 0, 0, .28));
+}
+
+.cp-more-confetti {
+    fill: none;
+    stroke: #f3cf53;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.cp-more-trophy-cup {
+    fill: none;
+    stroke: #f5c947;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 5;
+}
+
+.cp-more-trophy-star {
+    fill: #ffe989;
+    stroke: #ffe989;
+    stroke-width: 1;
+}
+
+.cp-more-trophy-base {
+    fill: #d6912f;
+    stroke: #ffda66;
+    stroke-width: 1.5;
+}
+
+.cp-more-categories {
+    position: sticky;
+    z-index: 15;
+    top: 82px;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    margin: 0 -19px 24px;
+    padding: 0 19px 3px;
+    background: var(--cp-bg);
+    scrollbar-width: none;
+}
+
+.cp-more-category {
+    min-height: 39px;
+    flex: 0 0 auto;
+    padding: 0 19px;
+    border-radius: 22px;
+    background: #1d2a40;
+    color: #a6b0c2;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.cp-more-category.is-active {
+    background: #f6f7fa;
+    color: #111827;
+}
+
+.cp-more-section {
+    margin: 0 0 39px;
+    scroll-margin-top: 145px;
+}
+
+.cp-more-section h2 {
+    margin: 0 0 14px;
+    color: #f5f7fb;
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.cp-more-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px 18px;
+}
+
+.cp-more-card {
+    display: flex;
+    min-width: 0;
+    min-height: 138px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 8px 11px;
+    border-radius: 16px;
+    background: #18243a;
+    color: #f6f7fb;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cp-more-card-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 14px;
+    background: #030407;
+    color: #64d5ed;
+}
+
+.cp-more-card-icon svg {
+    width: 30px;
+    height: 30px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.cp-more-card-label {
+    display: block;
+    max-width: 100%;
+    color: #f5f7fb;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.cp-more-icon-gift,
+.cp-more-icon-refer,
+.cp-more-icon-diamond,
+.cp-more-icon-play {
+    color: #d783ff;
+}
+
+.cp-more-icon-marketplace,
+.cp-more-icon-deposit,
+.cp-more-icon-withdraw,
+.cp-more-icon-wallet {
+    color: #39d9bd;
+}
+
+.cp-more-icon-quick-start,
+.cp-more-icon-calendar,
+.cp-more-icon-tutorial,
+.cp-more-icon-platform-tutorial {
+    color: #f0a8c9;
+}
+
+.cp-more-icon-platform {
+    color: #ea7bb7;
+}
+
+.cp-more-icon-chat,
+.cp-more-icon-headset,
+.cp-more-icon-question {
+    color: #b6c8ed;
+}
+
+.cp-more-unavailable {
+    display: grid;
+    min-height: min(58vh, 470px);
+    align-content: center;
+    justify-items: center;
+    gap: 18px;
+    color: var(--cp-muted);
+    text-align: center;
+}
+
+.cp-more-unavailable p {
+    margin: 0;
+}
+
+.cp-more-unavailable a {
+    color: #f5f7fb;
+    font-weight: 650;
+}
+
+.cp-more-body .cp-bottom-nav {
+    border-top-color: rgba(183, 197, 219, .13);
+    background: rgba(15, 24, 42, .97);
+}
+
+.cp-more-body .cp-bottom-item {
+    color: #a4afc2;
+    font-size: 12px;
+    gap: 4px;
+}
+
+.cp-more-body .cp-bottom-item svg {
+    width: 25px;
+    height: 25px;
+}
+
+.cp-more-body .cp-bottom-item.is-active {
+    color: #5bd0a9;
+}
+
+@media (max-width: 370px) {
+    .cp-more-grid {
+        gap: 13px 11px;
+    }
+
+    .cp-more-card {
+        min-height: 128px;
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+
+    .cp-more-card-label {
+        font-size: 12px;
+    }
+
+    .cp-more-category {
+        padding: 0 16px;
+        font-size: 15px;
+    }
+}

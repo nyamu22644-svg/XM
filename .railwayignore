@@ -1,0 +1,23 @@
+# Keep the Railway source snapshot small and free of local-only data.
+.git
+.env
+.env.*
+!.env.example
+!composer.lock
+node_modules
+vendor
+# `public/` contains the web-served copy. The root `assets/` tree is a
+# duplicate/local upload store and must move to object storage for production.
+assets
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+storage/app
+database-backups
+*.sql
+tests
+phpunit.xml
+# These folders contain the CSS, JavaScript, fonts and images referenced by
+# the customer portal's Blade templates. They must ship with the app; excluding
+# them makes the portal render as unstyled HTML.

@@ -1,0 +1,803 @@
+{
+    "source":  "Schema definitions and migration history only; generated from orfinex-broker.sql",
+    "tables":  [
+                   {
+                       "name":  "admins",
+                       "create":  "CREATE TABLE IF NOT EXISTS `admins` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `avatar` varchar(256) DEFAULT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `email` varchar(255) NOT NULL,\r\n  `phone` varchar(256) DEFAULT NULL,\r\n  `password` varchar(255) NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `google2fa_secret` text DEFAULT NULL,\r\n  `two_fa` tinyint(4) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `admins_email_unique` (`email`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "admin_login_activities",
+                       "create":  "CREATE TABLE IF NOT EXISTS `admin_login_activities` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` int(11) DEFAULT NULL,\r\n  `ip` varchar(255) NOT NULL,\r\n  `location` varchar(255) DEFAULT NULL,\r\n  `agent` varchar(255) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "advertisement_materials",
+                       "create":  "CREATE TABLE IF NOT EXISTS `advertisement_materials` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `img` varchar(255) NOT NULL,\r\n  `language` varchar(255) NOT NULL DEFAULT \u0027English\u0027,\r\n  `type` varchar(255) NOT NULL,\r\n  `status` tinyint(4) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "advertisments",
+                       "create":  "CREATE TABLE IF NOT EXISTS `advertisments` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `type` varchar(255) NOT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `url` varchar(255) NOT NULL,\r\n  `language` varchar(255) NOT NULL DEFAULT \u0027en\u0027,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "banners",
+                       "create":  "CREATE TABLE IF NOT EXISTS `banners` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `title` varchar(255) NOT NULL,\r\n  `subtitle` varchar(255) NOT NULL,\r\n  `primary_link` varchar(255) DEFAULT NULL,\r\n  `button_text` varchar(255) DEFAULT NULL,\r\n  `button_link` varchar(255) DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "black_list_countries",
+                       "create":  "CREATE TABLE IF NOT EXISTS `black_list_countries` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "blogs",
+                       "create":  "CREATE TABLE IF NOT EXISTS `blogs` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `cover` varchar(255) NOT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `details` longtext NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  `locale_id` int(11) NOT NULL,\r\n  `locale` varchar(255) NOT NULL DEFAULT \u0027en\u0027,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "cache",
+                       "create":  "CREATE TABLE IF NOT EXISTS `cache` (\r\n  `key` varchar(255) NOT NULL,\r\n  `value` mediumtext NOT NULL,\r\n  `expiration` int(11) NOT NULL,\r\n  PRIMARY KEY (`key`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "cache_locks",
+                       "create":  "CREATE TABLE IF NOT EXISTS `cache_locks` (\r\n  `key` varchar(255) NOT NULL,\r\n  `owner` varchar(255) NOT NULL,\r\n  `expiration` int(11) NOT NULL,\r\n  PRIMARY KEY (`key`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "categories",
+                       "create":  "CREATE TABLE IF NOT EXISTS `categories` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `slug` varchar(255) NOT NULL,\r\n  `is_visible` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "countries",
+                       "create":  "CREATE TABLE IF NOT EXISTS `countries` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `country_id` bigint(20) UNSIGNED NOT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `country_code` varchar(255) NOT NULL,\r\n  `ISO_3166_2` varchar(255) NOT NULL,\r\n  `ISO_3166_3` varchar(255) NOT NULL,\r\n  `currency_code` varchar(255) NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "customer_groups",
+                       "create":  "CREATE TABLE IF NOT EXISTS `customer_groups` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `slug` varchar(255) NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `customer_groups_slug_unique` (`slug`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "customer_group_has_customers",
+                       "create":  "CREATE TABLE IF NOT EXISTS `customer_group_has_customers` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `customer_group_id` bigint(20) UNSIGNED NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `customer_group_has_customers_user_id_foreign` (`user_id`),\r\n  KEY `customer_group_has_customers_customer_group_id_foreign` (`customer_group_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "custom_css",
+                       "create":  "CREATE TABLE IF NOT EXISTS `custom_css` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `css` longtext DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "departments",
+                       "create":  "CREATE TABLE IF NOT EXISTS `departments` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `slug` varchar(255) NOT NULL,\r\n  `department_email` varchar(255) DEFAULT NULL,\r\n  `parent_id` bigint(20) UNSIGNED DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `hide_from_client` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `departments_slug_unique` (`slug`),\r\n  KEY `departments_parent_id_foreign` (`parent_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "department_has_staff",
+                       "create":  "CREATE TABLE IF NOT EXISTS `department_has_staff` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `staff_id` bigint(20) UNSIGNED NOT NULL,\r\n  `department_id` bigint(20) UNSIGNED NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `department_has_staff_staff_id_foreign` (`staff_id`),\r\n  KEY `department_has_staff_department_id_foreign` (`department_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "deposit_methods",
+                       "create":  "CREATE TABLE IF NOT EXISTS `deposit_methods` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `gateway_id` int(10) UNSIGNED DEFAULT NULL,\r\n  `logo` varchar(255) DEFAULT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `type` enum(\u0027auto\u0027,\u0027manual\u0027) NOT NULL DEFAULT \u0027manual\u0027,\r\n  `gateway_code` varchar(255) NOT NULL,\r\n  `charge` double NOT NULL DEFAULT 0,\r\n  `charge_type` enum(\u0027percentage\u0027,\u0027fixed\u0027) NOT NULL,\r\n  `minimum_deposit` double NOT NULL,\r\n  `maximum_deposit` double NOT NULL,\r\n  `rate` double NOT NULL,\r\n  `currency` varchar(255) NOT NULL,\r\n  `currency_symbol` varchar(255) NOT NULL,\r\n  `field_options` longtext DEFAULT NULL,\r\n  `payment_details` longtext DEFAULT NULL,\r\n  `country` text NOT NULL,\r\n  `status` tinyint(1) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "designations",
+                       "create":  "CREATE TABLE IF NOT EXISTS `designations` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `slug` varchar(255) NOT NULL,\r\n  `parent_id` bigint(20) UNSIGNED DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `designations_slug_unique` (`slug`),\r\n  KEY `designations_parent_id_foreign` (`parent_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "designation_has_staff",
+                       "create":  "CREATE TABLE IF NOT EXISTS `designation_has_staff` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `staff_id` bigint(20) UNSIGNED NOT NULL,\r\n  `designation_id` bigint(20) UNSIGNED NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `designation_has_staff_staff_id_foreign` (`staff_id`),\r\n  KEY `designation_has_staff_designation_id_foreign` (`designation_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "email_templates",
+                       "create":  "CREATE TABLE IF NOT EXISTS `email_templates` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `code` varchar(255) NOT NULL,\r\n  `for` varchar(256) NOT NULL DEFAULT \u0027User\u0027,\r\n  `banner` varchar(255) DEFAULT NULL,\r\n  `title` varchar(255) DEFAULT NULL,\r\n  `subject` varchar(255) DEFAULT NULL,\r\n  `salutation` text DEFAULT NULL,\r\n  `message_body` longtext NOT NULL,\r\n  `button_level` varchar(255) DEFAULT NULL,\r\n  `button_link` varchar(255) DEFAULT NULL,\r\n  `footer_status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `footer_body` text DEFAULT NULL,\r\n  `bottom_status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `bottom_title` varchar(255) DEFAULT NULL,\r\n  `bottom_body` text DEFAULT NULL,\r\n  `short_codes` text DEFAULT NULL,\r\n  `note` text DEFAULT NULL,\r\n  `support_link` varchar(255) DEFAULT NULL,\r\n  `warning_content` text DEFAULT NULL,\r\n  `company_info` text DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `email_templates_code_unique` (`code`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "employments",
+                       "create":  "CREATE TABLE IF NOT EXISTS `employments` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `title` varchar(255) NOT NULL,\r\n  `desc` varchar(255) NOT NULL,\r\n  `status` tinyint(4) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "failed_jobs",
+                       "create":  "CREATE TABLE IF NOT EXISTS `failed_jobs` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `uuid` varchar(255) NOT NULL,\r\n  `connection` text NOT NULL,\r\n  `queue` text NOT NULL,\r\n  `payload` longtext NOT NULL,\r\n  `exception` longtext NOT NULL,\r\n  `failed_at` timestamp NOT NULL DEFAULT current_timestamp(),\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "forex_accounts",
+                       "create":  "CREATE TABLE IF NOT EXISTS `forex_accounts` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `forex_schema_id` bigint(20) UNSIGNED NOT NULL,\r\n  `account_name` varchar(255) NOT NULL,\r\n  `login` varchar(255) DEFAULT NULL,\r\n  `account_type` varchar(255) NOT NULL,\r\n  `trading_platform` varchar(255) NOT NULL,\r\n  `group` varchar(255) NOT NULL,\r\n  `currency` varchar(255) NOT NULL,\r\n  `leverage` double NOT NULL,\r\n  `balance` double NOT NULL DEFAULT 0,\r\n  `credit` double NOT NULL DEFAULT 0,\r\n  `equity` double NOT NULL DEFAULT 0,\r\n  `free_margin` double NOT NULL DEFAULT 0,\r\n  `server` varchar(255) DEFAULT NULL,\r\n  `agent` varchar(255) DEFAULT NULL,\r\n  `meta` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,\r\n  `status` varchar(255) DEFAULT NULL,\r\n  `created_by` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,\r\n  `first_min_deposit_paid` tinyint(4) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  `deleted_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "forex_schemas",
+                       "create":  "CREATE TABLE IF NOT EXISTS `forex_schemas` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) DEFAULT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `desc` text DEFAULT NULL,\r\n  `badge` varchar(255) DEFAULT NULL,\r\n  `spread` varchar(255) DEFAULT NULL,\r\n  `commission` varchar(255) DEFAULT NULL,\r\n  `leverage` varchar(255) NOT NULL,\r\n  `first_min_deposit` double DEFAULT NULL,\r\n  `account_limit` int(11) NOT NULL DEFAULT 1,\r\n  `real_swap_free` varchar(255) DEFAULT NULL,\r\n  `is_real_islamic` tinyint(1) NOT NULL DEFAULT 0,\r\n  `real_islamic` varchar(255) DEFAULT NULL,\r\n  `demo_swap_free` varchar(255) DEFAULT NULL,\r\n  `is_demo_islamic` tinyint(1) NOT NULL DEFAULT 0,\r\n  `demo_islamic` varchar(255) DEFAULT NULL,\r\n  `is_withdraw` tinyint(4) NOT NULL DEFAULT 0,\r\n  `is_ib_partner` tinyint(4) NOT NULL DEFAULT 0,\r\n  `is_internal_transfer` tinyint(4) NOT NULL DEFAULT 0,\r\n  `is_external_transfer` tinyint(4) NOT NULL DEFAULT 0,\r\n  `is_bonus` tinyint(4) NOT NULL DEFAULT 0,\r\n  `start_range` bigint(20) DEFAULT NULL,\r\n  `end_range` bigint(20) DEFAULT NULL,\r\n  `status` tinyint(4) NOT NULL DEFAULT 0,\r\n  `country` text DEFAULT NULL,\r\n  `tags` text DEFAULT NULL,\r\n  `priority` int(11) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "gateways",
+                       "create":  "CREATE TABLE IF NOT EXISTS `gateways` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `logo` varchar(255) NOT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `gateway_code` varchar(255) NOT NULL,\r\n  `supported_currencies` text DEFAULT NULL,\r\n  `credentials` text NOT NULL,\r\n  `is_withdraw` varchar(255) DEFAULT \u00270\u0027,\r\n  `status` tinyint(1) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `gateways_gateway_code_unique` (`gateway_code`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "ib_questions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `ib_questions` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `fields` text NOT NULL,\r\n  `status` tinyint(4) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "ib_question_answers",
+                       "create":  "CREATE TABLE IF NOT EXISTS `ib_question_answers` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` varchar(255) NOT NULL,\r\n  `fields` text NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "ib_schemas",
+                       "create":  "CREATE TABLE IF NOT EXISTS `ib_schemas` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) DEFAULT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `desc` text DEFAULT NULL,\r\n  `badge` varchar(255) DEFAULT NULL,\r\n  `type` varchar(255) DEFAULT NULL,\r\n  `group` varchar(255) DEFAULT NULL,\r\n  `priority` int(11) DEFAULT NULL,\r\n  `status` tinyint(4) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "ib_transactions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `ib_transactions` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `deal` varchar(255) NOT NULL,\r\n  `login` varchar(255) NOT NULL,\r\n  `profit` varchar(255) NOT NULL,\r\n  `client_no` varchar(255) NOT NULL,\r\n  `trade_id` varchar(255) NOT NULL,\r\n  `level_share` varchar(255) NOT NULL,\r\n  `process_time` timestamp NOT NULL,\r\n  `calc_at` timestamp NOT NULL,\r\n  `clear_at` timestamp NULL DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "invests",
+                       "create":  "CREATE TABLE IF NOT EXISTS `invests` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `schema_id` bigint(20) NOT NULL,\r\n  `transaction_id` bigint(20) DEFAULT NULL,\r\n  `invest_amount` double NOT NULL,\r\n  `profit_hold_amount` double NOT NULL DEFAULT 0,\r\n  `already_return_profit` int(11) NOT NULL DEFAULT 0,\r\n  `total_profit_amount` double NOT NULL DEFAULT 0,\r\n  `last_profit_time` datetime DEFAULT NULL,\r\n  `next_profit_time` datetime DEFAULT NULL,\r\n  `profit_clear_hours` int(11) DEFAULT NULL,\r\n  `next_profit_clear_time` datetime DEFAULT NULL,\r\n  `capital_back` int(11) DEFAULT NULL,\r\n  `min_interest` double DEFAULT 0,\r\n  `interest` double DEFAULT NULL,\r\n  `interest_type` varchar(256) DEFAULT NULL,\r\n  `return_type` varchar(255) NOT NULL,\r\n  `number_of_period` int(11) NOT NULL,\r\n  `period_hours` int(11) DEFAULT NULL,\r\n  `wallet` varchar(255) NOT NULL,\r\n  `status` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "jobs",
+                       "create":  "CREATE TABLE IF NOT EXISTS `jobs` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `queue` varchar(255) NOT NULL,\r\n  `payload` longtext NOT NULL,\r\n  `attempts` tinyint(3) UNSIGNED NOT NULL,\r\n  `reserved_at` int(10) UNSIGNED DEFAULT NULL,\r\n  `available_at` int(10) UNSIGNED NOT NULL,\r\n  `created_at` int(10) UNSIGNED NOT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `jobs_queue_index` (`queue`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "kycs",
+                       "create":  "CREATE TABLE IF NOT EXISTS `kycs` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `kyc_sub_level_id` bigint(20) UNSIGNED DEFAULT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `fields` varchar(255) DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `kycs_name_unique` (`name`),\r\n  KEY `kycs_kyc_sub_level_id_foreign` (`kyc_sub_level_id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "kyc_levels",
+                       "create":  "CREATE TABLE IF NOT EXISTS `kyc_levels` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(50) NOT NULL,\r\n  `slug` varchar(255) NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `kyc_levels_slug_unique` (`slug`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "kyc_sub_levels",
+                       "create":  "CREATE TABLE IF NOT EXISTS `kyc_sub_levels` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `kyc_level_id` bigint(20) UNSIGNED NOT NULL,\r\n  `name` text DEFAULT NULL,\r\n  `description` text DEFAULT NULL,\r\n  `status` tinyint(4) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `kyc_sub_levels_kyc_level_id_foreign` (`kyc_level_id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "kyc_user",
+                       "create":  "CREATE TABLE IF NOT EXISTS `kyc_user` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `kyc_id` bigint(20) UNSIGNED NOT NULL,\r\n  `kyc_credentials` text DEFAULT NULL,\r\n  `status` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `kyc_user_user_id_foreign` (`user_id`),\r\n  KEY `kyc_user_kyc_id_foreign` (`kyc_id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "labels",
+                       "create":  "CREATE TABLE IF NOT EXISTS `labels` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `slug` varchar(255) NOT NULL,\r\n  `is_visible` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "landing_contents",
+                       "create":  "CREATE TABLE IF NOT EXISTS `landing_contents` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) DEFAULT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `description` text DEFAULT NULL,\r\n  `type` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  `locale_id` int(11) NOT NULL,\r\n  `locale` varchar(255) NOT NULL DEFAULT \u0027en\u0027,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "landing_pages",
+                       "create":  "CREATE TABLE IF NOT EXISTS `landing_pages` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `code` varchar(255) NOT NULL,\r\n  `data` text NOT NULL,\r\n  `status` tinyint(1) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  `short` int(11) DEFAULT NULL,\r\n  `locale` varchar(255) NOT NULL DEFAULT \u0027en\u0027,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "languages",
+                       "create":  "CREATE TABLE IF NOT EXISTS `languages` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `flag` varchar(255) DEFAULT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `locale` varchar(255) NOT NULL,\r\n  `is_default` tinyint(1) NOT NULL DEFAULT 0,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `languages_locale_unique` (`locale`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "level_referrals",
+                       "create":  "CREATE TABLE IF NOT EXISTS `level_referrals` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `type` varchar(255) NOT NULL,\r\n  `the_order` varchar(255) NOT NULL,\r\n  `bounty` double NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "login_activities",
+                       "create":  "CREATE TABLE IF NOT EXISTS `login_activities` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` int(11) DEFAULT NULL,\r\n  `ip` varchar(255) NOT NULL,\r\n  `location` varchar(255) DEFAULT NULL,\r\n  `agent` varchar(255) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "messages",
+                       "create":  "CREATE TABLE IF NOT EXISTS `messages` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `model` enum(\u0027user\u0027,\u0027admin\u0027) NOT NULL DEFAULT \u0027user\u0027,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `ticket_id` bigint(20) UNSIGNED NOT NULL,\r\n  `message` text NOT NULL,\r\n  `attach` varchar(256) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "model_has_permissions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `model_has_permissions` (\r\n  `permission_id` bigint(20) UNSIGNED NOT NULL,\r\n  `model_type` varchar(255) NOT NULL,\r\n  `model_id` bigint(20) UNSIGNED NOT NULL,\r\n  PRIMARY KEY (`permission_id`,`model_id`,`model_type`),\r\n  KEY `model_has_permissions_model_id_model_type_index` (`model_id`,`model_type`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "model_has_roles",
+                       "create":  "CREATE TABLE IF NOT EXISTS `model_has_roles` (\r\n  `role_id` bigint(20) UNSIGNED NOT NULL,\r\n  `model_type` varchar(255) NOT NULL,\r\n  `model_id` bigint(20) UNSIGNED NOT NULL,\r\n  PRIMARY KEY (`role_id`,`model_id`,`model_type`),\r\n  KEY `model_has_roles_model_id_model_type_index` (`model_id`,`model_type`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "notifications",
+                       "create":  "CREATE TABLE IF NOT EXISTS `notifications` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(100) DEFAULT NULL,\r\n  `user_id` int(10) UNSIGNED DEFAULT NULL,\r\n  `for` varchar(100) DEFAULT NULL,\r\n  `title` varchar(255) DEFAULT NULL,\r\n  `notice` text DEFAULT NULL,\r\n  `action_url` varchar(255) DEFAULT NULL,\r\n  `read` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "pages",
+                       "create":  "CREATE TABLE IF NOT EXISTS `pages` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `title` varchar(255) NOT NULL,\r\n  `code` varchar(255) NOT NULL,\r\n  `data` longtext NOT NULL,\r\n  `type` enum(\u0027static\u0027,\u0027dynamic\u0027) NOT NULL DEFAULT \u0027dynamic\u0027,\r\n  `status` tinyint(1) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  `locale` varchar(255) NOT NULL DEFAULT \u0027en\u0027,\r\n  `url` varchar(255) DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "page_settings",
+                       "create":  "CREATE TABLE IF NOT EXISTS `page_settings` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `key` varchar(255) NOT NULL,\r\n  `value` text NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `page_settings_key_unique` (`key`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "password_resets",
+                       "create":  "CREATE TABLE IF NOT EXISTS `password_resets` (\r\n  `email` varchar(255) NOT NULL,\r\n  `token` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  KEY `password_resets_email_index` (`email`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "permissions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `permissions` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `category` varchar(255) NOT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `guard_name` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `permissions_name_guard_name_unique` (`name`,`guard_name`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "plugins",
+                       "create":  "CREATE TABLE IF NOT EXISTS `plugins` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) DEFAULT NULL,\r\n  `type` varchar(255) DEFAULT \u0027system\u0027,\r\n  `name` varchar(255) NOT NULL,\r\n  `description` varchar(196) DEFAULT NULL,\r\n  `data` text NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "profit_deductions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `profit_deductions` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `plan_name` varchar(255) NOT NULL,\r\n  `start_date` date NOT NULL,\r\n  `end_date` date DEFAULT NULL,\r\n  `percentage` double(5,2) NOT NULL DEFAULT 0.00,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "push_notification_templates",
+                       "create":  "CREATE TABLE IF NOT EXISTS `push_notification_templates` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(100) DEFAULT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `code` varchar(255) NOT NULL,\r\n  `for` varchar(256) NOT NULL DEFAULT \u0027User\u0027,\r\n  `title` varchar(255) DEFAULT NULL,\r\n  `message_body` longtext NOT NULL,\r\n  `short_codes` text DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "rankings",
+                       "create":  "CREATE TABLE IF NOT EXISTS `rankings` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) NOT NULL,\r\n  `ranking` varchar(255) NOT NULL,\r\n  `ranking_name` varchar(255) NOT NULL,\r\n  `minimum_deposit` int(11) DEFAULT 0,\r\n  `minimum_invest` int(11) DEFAULT 0,\r\n  `minimum_referral_deposit` int(11) DEFAULT 0,\r\n  `minimum_referral_invest` int(11) DEFAULT 0,\r\n  `minimum_referral` int(11) DEFAULT 0,\r\n  `minimum_earnings` double NOT NULL,\r\n  `bonus` double NOT NULL DEFAULT 0,\r\n  `description` varchar(255) NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `rankings_ranking_unique` (`ranking`),\r\n  UNIQUE KEY `rankings_ranking_name_unique` (`ranking_name`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "rebate_rules",
+                       "create":  "CREATE TABLE IF NOT EXISTS `rebate_rules` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `title` varchar(255) NOT NULL,\r\n  `rule_type_id` bigint(20) UNSIGNED NOT NULL,\r\n  `rebate_amount` decimal(8,2) NOT NULL DEFAULT 0.00,\r\n  `per_lot` int(11) NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "rebate_rule_has_groups",
+                       "create":  "CREATE TABLE IF NOT EXISTS `rebate_rule_has_groups` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `rebate_rule_id` bigint(20) UNSIGNED NOT NULL,\r\n  `symbol_group_id` bigint(20) UNSIGNED NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `rebate_rule_has_groups_rebate_rule_id_foreign` (`rebate_rule_id`),\r\n  KEY `rebate_rule_has_groups_symbol_group_id_foreign` (`symbol_group_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "referrals",
+                       "create":  "CREATE TABLE IF NOT EXISTS `referrals` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `referral_target_id` bigint(20) UNSIGNED NOT NULL,\r\n  `type` enum(\u0027investment\u0027,\u0027deposit\u0027) NOT NULL,\r\n  `bounty` double NOT NULL,\r\n  `target_amount` double DEFAULT NULL,\r\n  `description` text DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "referral_links",
+                       "create":  "CREATE TABLE IF NOT EXISTS `referral_links` (\r\n  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` int(10) UNSIGNED NOT NULL,\r\n  `referral_program_id` int(10) UNSIGNED NOT NULL,\r\n  `code` varchar(36) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `referral_links_referral_program_id_user_id_unique` (`referral_program_id`,`user_id`),\r\n  KEY `referral_links_code_index` (`code`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "referral_programs",
+                       "create":  "CREATE TABLE IF NOT EXISTS `referral_programs` (\r\n  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `uri` varchar(255) NOT NULL,\r\n  `lifetime_minutes` int(11) NOT NULL DEFAULT 10080,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "referral_relationships",
+                       "create":  "CREATE TABLE IF NOT EXISTS `referral_relationships` (\r\n  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `referral_link_id` int(11) NOT NULL,\r\n  `user_id` int(11) NOT NULL,\r\n  `multi_level_id` bigint(20) UNSIGNED DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `referral_relationships_multi_level_id_foreign` (`multi_level_id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "referral_targets",
+                       "create":  "CREATE TABLE IF NOT EXISTS `referral_targets` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "risk_profile_tags",
+                       "create":  "CREATE TABLE IF NOT EXISTS `risk_profile_tags` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `desc` text DEFAULT NULL,\r\n  `status` tinyint(4) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "risk_profile_tags_users",
+                       "create":  "CREATE TABLE IF NOT EXISTS `risk_profile_tags_users` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `risk_profile_tag_id` bigint(20) UNSIGNED NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `risk_profile_tags_users_user_id_risk_profile_tag_id_unique` (`user_id`,`risk_profile_tag_id`),\r\n  KEY `risk_profile_tags_users_risk_profile_tag_id_foreign` (`risk_profile_tag_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "roles",
+                       "create":  "CREATE TABLE IF NOT EXISTS `roles` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `guard_name` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `roles_name_guard_name_unique` (`name`,`guard_name`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "role_has_permissions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `role_has_permissions` (\r\n  `permission_id` bigint(20) UNSIGNED NOT NULL,\r\n  `role_id` bigint(20) UNSIGNED NOT NULL,\r\n  PRIMARY KEY (`permission_id`,`role_id`),\r\n  KEY `role_has_permissions_role_id_foreign` (`role_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "scheduled_task",
+                       "create":  "CREATE TABLE IF NOT EXISTS `scheduled_task` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `command` varchar(255) NOT NULL,\r\n  `frequency` int(11) NOT NULL COMMENT \u0027in minutes\u0027,\r\n  `scheduled_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),\r\n  `scheduled_previous_at` timestamp NULL DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "schedules",
+                       "create":  "CREATE TABLE IF NOT EXISTS `schedules` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `time` int(11) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "schemas",
+                       "create":  "CREATE TABLE IF NOT EXISTS `schemas` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) NOT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `type` enum(\u0027fixed\u0027,\u0027range\u0027) NOT NULL,\r\n  `fixed_amount` double NOT NULL DEFAULT 0,\r\n  `min_amount` double NOT NULL DEFAULT 0,\r\n  `max_amount` double NOT NULL DEFAULT 0,\r\n  `capital_back` tinyint(1) NOT NULL DEFAULT 0,\r\n  `badge` varchar(255) DEFAULT NULL,\r\n  `featured` tinyint(1) NOT NULL DEFAULT 0,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `interest_type` enum(\u0027percentage\u0027,\u0027fixed\u0027) NOT NULL,\r\n  `min_return_interest` double NOT NULL DEFAULT 0,\r\n  `return_interest` double NOT NULL,\r\n  `return_period` int(11) NOT NULL,\r\n  `return_type` enum(\u0027period\u0027,\u0027lifetime\u0027) NOT NULL,\r\n  `number_of_period` int(11) NOT NULL,\r\n  `profit_withdraw_period` int(11) DEFAULT NULL,\r\n  `off_days` text DEFAULT NULL,\r\n  `expiry_minute` int(11) DEFAULT 50,\r\n  `is_trending` tinyint(1) DEFAULT 0,\r\n  `schema_cancel` tinyint(1) DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "settings",
+                       "create":  "CREATE TABLE IF NOT EXISTS `settings` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `val` text NOT NULL,\r\n  `type` char(20) NOT NULL DEFAULT \u0027string\u0027,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "set_tunes",
+                       "create":  "CREATE TABLE IF NOT EXISTS `set_tunes` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) DEFAULT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `tune` text NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "sms_templates",
+                       "create":  "CREATE TABLE IF NOT EXISTS `sms_templates` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `code` varchar(255) NOT NULL,\r\n  `for` varchar(256) NOT NULL DEFAULT \u0027User\u0027,\r\n  `message_body` longtext NOT NULL,\r\n  `short_codes` text DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "subscriptions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `subscriptions` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `email` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `subscriptions_email_unique` (`email`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "swap_based_accounts",
+                       "create":  "CREATE TABLE IF NOT EXISTS `swap_based_accounts` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `account_type_id` bigint(20) UNSIGNED NOT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `level_order` int(11) NOT NULL,\r\n  `group_tag` varchar(255) NOT NULL,\r\n  `description` text DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `swap_based_accounts_level_order_unique` (`level_order`),\r\n  KEY `swap_based_accounts_account_type_id_foreign` (`account_type_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "swap_free_accounts",
+                       "create":  "CREATE TABLE IF NOT EXISTS `swap_free_accounts` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `account_type_id` bigint(20) UNSIGNED NOT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `level_order` int(11) NOT NULL,\r\n  `group_tag` varchar(255) NOT NULL,\r\n  `description` text DEFAULT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `swap_free_accounts_level_order_unique` (`level_order`),\r\n  KEY `swap_free_accounts_account_type_id_foreign` (`account_type_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "symbols",
+                       "create":  "CREATE TABLE IF NOT EXISTS `symbols` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `symbol_id` bigint(20) UNSIGNED NOT NULL,\r\n  `symbol` varchar(255) NOT NULL,\r\n  `path` varchar(255) NOT NULL,\r\n  `description` text NOT NULL,\r\n  `contract_size` varchar(255) NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "symbol_groups",
+                       "create":  "CREATE TABLE IF NOT EXISTS `symbol_groups` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `platform_type` varchar(255) NOT NULL,\r\n  `symbol_group` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "symbol_group_has_symbols",
+                       "create":  "CREATE TABLE IF NOT EXISTS `symbol_group_has_symbols` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `symbol_id` bigint(20) UNSIGNED NOT NULL,\r\n  `symbol_group_id` bigint(20) UNSIGNED NOT NULL,\r\n  `symbol_name` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  KEY `symbol_group_has_symbols_symbol_id_foreign` (`symbol_id`),\r\n  KEY `symbol_group_has_symbols_symbol_group_id_foreign` (`symbol_group_id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "themes",
+                       "create":  "CREATE TABLE IF NOT EXISTS `themes` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `type` enum(\u0027landing\u0027,\u0027site\u0027) NOT NULL DEFAULT \u0027landing\u0027,\r\n  `status` tinyint(1) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "tickets",
+                       "create":  "CREATE TABLE IF NOT EXISTS `tickets` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `uuid` char(36) DEFAULT NULL,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `title` varchar(255) NOT NULL,\r\n  `message` text DEFAULT NULL,\r\n  `attach` varchar(300) DEFAULT NULL,\r\n  `priority` varchar(255) NOT NULL DEFAULT \u0027low\u0027,\r\n  `status` varchar(255) NOT NULL DEFAULT \u0027open\u0027,\r\n  `is_resolved` tinyint(1) NOT NULL DEFAULT 0,\r\n  `is_locked` tinyint(1) NOT NULL DEFAULT 0,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "transactions",
+                       "create":  "CREATE TABLE IF NOT EXISTS `transactions` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` int(10) UNSIGNED NOT NULL,\r\n  `from_user_id` int(10) UNSIGNED DEFAULT NULL,\r\n  `from_model` varchar(255) NOT NULL DEFAULT \u0027User\u0027,\r\n  `target_id` bigint(20) DEFAULT NULL,\r\n  `target_type` varchar(256) DEFAULT NULL,\r\n  `is_level` tinyint(1) DEFAULT 0,\r\n  `tnx` varchar(255) NOT NULL,\r\n  `description` varchar(255) DEFAULT NULL,\r\n  `amount` varchar(255) NOT NULL,\r\n  `type` varchar(255) NOT NULL,\r\n  `charge` varchar(255) NOT NULL DEFAULT \u00270\u0027,\r\n  `final_amount` varchar(255) NOT NULL DEFAULT \u00270\u0027,\r\n  `method` varchar(255) DEFAULT NULL,\r\n  `pay_currency` varchar(256) DEFAULT NULL,\r\n  `pay_amount` double DEFAULT NULL,\r\n  `manual_field_data` text DEFAULT NULL,\r\n  `approval_cause` text DEFAULT NULL,\r\n  `status` varchar(255) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `transactions_tnx_unique` (`tnx`),\r\n  KEY `transactions_user_id_index` (`user_id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "users",
+                       "create":  "CREATE TABLE IF NOT EXISTS `users` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `ranking_id` bigint(20) DEFAULT NULL,\r\n  `rankings` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,\r\n  `employment_id` bigint(20) UNSIGNED DEFAULT NULL,\r\n  `avatar` varchar(256) DEFAULT NULL,\r\n  `first_name` varchar(255) NOT NULL,\r\n  `last_name` varchar(255) NOT NULL,\r\n  `country` varchar(255) NOT NULL,\r\n  `phone` varchar(255) NOT NULL,\r\n  `username` varchar(255) NOT NULL,\r\n  `email` varchar(255) NOT NULL,\r\n  `gender` enum(\u0027male\u0027,\u0027female\u0027,\u0027other\u0027,\u0027\u0027) NOT NULL DEFAULT \u0027\u0027,\r\n  `date_of_birth` date DEFAULT NULL,\r\n  `city` varchar(255) DEFAULT NULL,\r\n  `zip_code` varchar(255) DEFAULT NULL,\r\n  `address` text DEFAULT NULL,\r\n  `comment` text DEFAULT NULL,\r\n  `balance` float(10,2) NOT NULL DEFAULT 0.00,\r\n  `profit_balance` float(10,2) NOT NULL DEFAULT 0.00,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `ref_id` int(11) DEFAULT NULL,\r\n  `kyc` tinyint(1) NOT NULL DEFAULT 0,\r\n  `kyc_credential` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,\r\n  `kyc_token` text DEFAULT NULL,\r\n  `applicant_id` varchar(255) DEFAULT NULL,\r\n  `kyc_created_at` timestamp NULL DEFAULT NULL,\r\n  `google2fa_secret` text DEFAULT NULL,\r\n  `two_fa` tinyint(1) NOT NULL DEFAULT 0,\r\n  `ib_login` varchar(11) DEFAULT NULL,\r\n  `ib_balance` double NOT NULL DEFAULT 0,\r\n  `ib_status` varchar(11) NOT NULL DEFAULT \u0027unprocessed\u0027,\r\n  `multi_ib_calc_at` timestamp NULL DEFAULT NULL,\r\n  `is_multi_ib` tinyint(4) DEFAULT 0,\r\n  `multi_ib_balance` double NOT NULL DEFAULT 0,\r\n  `multi_ib_login` varchar(255) DEFAULT NULL,\r\n  `deposit_status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `withdraw_status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `transfer_status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `email_verified_at` timestamp NULL DEFAULT NULL,\r\n  `account_limit` int(11) NOT NULL DEFAULT 1,\r\n  `password` varchar(255) NOT NULL,\r\n  `remember_token` varchar(100) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  `is_level_1_completed` tinyint(1) NOT NULL DEFAULT 0,\r\n  `is_level_2_completed` tinyint(1) NOT NULL DEFAULT 0,\r\n  `is_level_3_completed` tinyint(1) NOT NULL DEFAULT 0,\r\n  `notes` text DEFAULT NULL,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `users_username_unique` (`username`),\r\n  UNIQUE KEY `users_email_unique` (`email`),\r\n  KEY `users_employment_id_foreign` (`employment_id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "user_imports",
+                       "create":  "CREATE TABLE IF NOT EXISTS `user_imports` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `login` varchar(255) DEFAULT NULL,\r\n  `f_name` varchar(255) DEFAULT NULL,\r\n  `l_name` varchar(255) DEFAULT NULL,\r\n  `m_name` varchar(255) DEFAULT NULL,\r\n  `group` varchar(255) DEFAULT NULL,\r\n  `country` varchar(255) DEFAULT NULL,\r\n  `email` varchar(255) DEFAULT NULL,\r\n  `leverage` varchar(255) DEFAULT NULL,\r\n  `register_time` varchar(255) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "user_metas",
+                       "create":  "CREATE TABLE IF NOT EXISTS `user_metas` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) NOT NULL,\r\n  `meta_key` varchar(191) NOT NULL,\r\n  `meta_value` varchar(191) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "withdrawal_schedules",
+                       "create":  "CREATE TABLE IF NOT EXISTS `withdrawal_schedules` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `name` varchar(255) NOT NULL,\r\n  `status` tinyint(1) NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "withdraw_accounts",
+                       "create":  "CREATE TABLE IF NOT EXISTS `withdraw_accounts` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `user_id` bigint(20) UNSIGNED NOT NULL,\r\n  `withdraw_method_id` bigint(20) UNSIGNED NOT NULL,\r\n  `method_name` varchar(255) NOT NULL,\r\n  `credentials` text NOT NULL,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   },
+                   {
+                       "name":  "withdraw_methods",
+                       "create":  "CREATE TABLE IF NOT EXISTS `withdraw_methods` (\r\n  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,\r\n  `icon` varchar(255) NOT NULL,\r\n  `type` varchar(255) DEFAULT \u0027manual\u0027,\r\n  `gateway_id` varchar(255) DEFAULT NULL,\r\n  `name` varchar(255) NOT NULL,\r\n  `currency` varchar(255) NOT NULL,\r\n  `rate` double NOT NULL,\r\n  `required_time` varchar(255) NOT NULL,\r\n  `required_time_format` varchar(255) NOT NULL,\r\n  `charge` double NOT NULL,\r\n  `charge_type` varchar(255) NOT NULL,\r\n  `min_withdraw` varchar(255) NOT NULL,\r\n  `max_withdraw` varchar(255) NOT NULL,\r\n  `fields` text NOT NULL,\r\n  `country` text NOT NULL,\r\n  `status` tinyint(1) NOT NULL DEFAULT 1,\r\n  `created_at` timestamp NULL DEFAULT NULL,\r\n  `updated_at` timestamp NULL DEFAULT NULL,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+                   }
+               ],
+    "migrations":  [
+                       {
+                           "migration":  "2014_10_12_000000_create_users_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2014_10_12_100000_create_password_resets_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2019_08_19_000000_create_failed_jobs_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2019_12_14_000001_create_personal_access_tokens_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2022_08_16_143134_create_settings_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2022_08_17_151449_create_admins_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2022_08_18_043158_create_permission_tables",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2022_08_20_094148_create_schedules_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2022_08_20_095524_create_schemas_table",
+                           "batch":  1
+                       },
+                       {
+                           "migration":  "2022_08_25_084337_create_transactions_table",
+                           "batch":  2
+                       },
+                       {
+                           "migration":  "2022_08_29_112101_create_invests_table",
+                           "batch":  3
+                       },
+                       {
+                           "migration":  "2022_09_01_230050_create_gateways_table",
+                           "batch":  4
+                       },
+                       {
+                           "migration":  "2022_09_22_002528_create_withdraw_methods_table",
+                           "batch":  5
+                       },
+                       {
+                           "migration":  "2022_09_22_002635_create_withdraw_accounts_table",
+                           "batch":  5
+                       },
+                       {
+                           "migration":  "2022_09_26_100457_create_languages_table",
+                           "batch":  6
+                       },
+                       {
+                           "migration":  "2022_10_06_224555_create_tickets_table",
+                           "batch":  7
+                       },
+                       {
+                           "migration":  "2022_10_06_224556_create_messages_table",
+                           "batch":  7
+                       },
+                       {
+                           "migration":  "2022_10_06_224557_create_categories_table",
+                           "batch":  7
+                       },
+                       {
+                           "migration":  "2022_10_06_224558_create_labels_table",
+                           "batch":  7
+                       },
+                       {
+                           "migration":  "2022_10_09_004323_create_referral_targets_table",
+                           "batch":  8
+                       },
+                       {
+                           "migration":  "2022_10_09_105537_create_referrals_table",
+                           "batch":  9
+                       },
+                       {
+                           "migration":  "2022_10_10_111029_create_referral_programs_table",
+                           "batch":  10
+                       },
+                       {
+                           "migration":  "2022_10_10_111442_create_referral_links_table",
+                           "batch":  10
+                       },
+                       {
+                           "migration":  "2022_10_10_111636_create_referral_relationships_table",
+                           "batch":  10
+                       },
+                       {
+                           "migration":  "2022_10_15_113925_create_rankings_table",
+                           "batch":  11
+                       },
+                       {
+                           "migration":  "2022_10_16_020551_create_kycs_table",
+                           "batch":  12
+                       },
+                       {
+                           "migration":  "2022_10_18_044728_create_cache_table",
+                           "batch":  13
+                       },
+                       {
+                           "migration":  "2022_10_21_125740_create_navigations_table",
+                           "batch":  13
+                       },
+                       {
+                           "migration":  "2022_10_21_214919_create_landing_pages_table",
+                           "batch":  14
+                       },
+                       {
+                           "migration":  "2022_10_21_215008_create_pages_table",
+                           "batch":  14
+                       },
+                       {
+                           "migration":  "2022_10_23_100310_create_landing_contents_table",
+                           "batch":  15
+                       },
+                       {
+                           "migration":  "2022_10_24_133755_create_blogs_table",
+                           "batch":  16
+                       },
+                       {
+                           "migration":  "2022_10_25_182707_create_page_settings_table",
+                           "batch":  17
+                       },
+                       {
+                           "migration":  "2022_10_27_002647_create_subscriptions_table",
+                           "batch":  19
+                       },
+                       {
+                           "migration":  "2022_10_29_234521_create_plugins_table",
+                           "batch":  20
+                       },
+                       {
+                           "migration":  "2022_11_06_171108_create_custom_csses_table",
+                           "batch":  21
+                       },
+                       {
+                           "migration":  "2022_11_06_171108_create_custom_css_table",
+                           "batch":  22
+                       },
+                       {
+                           "migration":  "2022_11_07_121426_create_email_templates_table",
+                           "batch":  22
+                       },
+                       {
+                           "migration":  "2019_01_26_221915_create_coinpayment_transactions_table",
+                           "batch":  23
+                       },
+                       {
+                           "migration":  "2020_11_30_030150_create_coinpayment_transaction_items_table",
+                           "batch":  23
+                       },
+                       {
+                           "migration":  "2023_02_19_114036_create_withdrawal_schedules_table",
+                           "batch":  24
+                       },
+                       {
+                           "migration":  "2023_03_12_132744_create_level_referrals_table",
+                           "batch":  25
+                       },
+                       {
+                           "migration":  "2023_05_10_140536_update_navigation_table",
+                           "batch":  26
+                       },
+                       {
+                           "migration":  "2023_05_11_231008_update_landing_pages_table",
+                           "batch":  26
+                       },
+                       {
+                           "migration":  "2023_05_13_122821_update_pages_table",
+                           "batch":  27
+                       },
+                       {
+                           "migration":  "2023_05_13_121307_create_sms_table",
+                           "batch":  28
+                       },
+                       {
+                           "migration":  "2023_05_13_121327_create_sms_templates_table",
+                           "batch":  28
+                       },
+                       {
+                           "migration":  "2023_05_13_164409_create_push_notifications_table",
+                           "batch":  28
+                       },
+                       {
+                           "migration":  "2023_05_13_170547_create_push_notification_templates_table",
+                           "batch":  28
+                       },
+                       {
+                           "migration":  "2023_05_13_222225_update_landing_contents_pages_table",
+                           "batch":  29
+                       },
+                       {
+                           "migration":  "2023_05_14_071600_update_blogs_table",
+                           "batch":  30
+                       },
+                       {
+                           "migration":  "2023_05_17_100813_create_notifications_table",
+                           "batch":  30
+                       },
+                       {
+                           "migration":  "2023_05_17_154535_create_log_activities_table",
+                           "batch":  30
+                       },
+                       {
+                           "migration":  "2023_05_17_173419_create_block_ips_table",
+                           "batch":  30
+                       },
+                       {
+                           "migration":  "2023_05_18_143739_create_set_tunes_table",
+                           "batch":  30
+                       },
+                       {
+                           "migration":  "2023_05_22_022102_update_schema_table",
+                           "batch":  31
+                       },
+                       {
+                           "migration":  "2023_05_21_162323_add_fcm_token_column_to_admins_table",
+                           "batch":  32
+                       },
+                       {
+                           "migration":  "2023_05_23_223156_update_plugin_field",
+                           "batch":  32
+                       },
+                       {
+                           "migration":  "2023_06_10_003431_create_login_activities_table",
+                           "batch":  33
+                       },
+                       {
+                           "migration":  "2023_06_13_082238_add_fields_gateways",
+                           "batch":  33
+                       },
+                       {
+                           "migration":  "2023_06_15_013321_create_deposit_methods_table",
+                           "batch":  33
+                       },
+                       {
+                           "migration":  "2023_06_20_090410_add_fields_withdraw_methods",
+                           "batch":  34
+                       },
+                       {
+                           "migration":  "2023_06_24_005125_create_jobs_table",
+                           "batch":  35
+                       },
+                       {
+                           "migration":  "2023_07_01_111232_create_themes_table",
+                           "batch":  36
+                       },
+                       {
+                           "migration":  "2023_07_23_081311_create_scheduled_task",
+                           "batch":  37
+                       },
+                       {
+                           "migration":  "2023_07_27_212636_add_fields_ranking_table",
+                           "batch":  38
+                       },
+                       {
+                           "migration":  "2023_10_22_100750_create_profit_deductions_table",
+                           "batch":  39
+                       },
+                       {
+                           "migration":  "2023_11_08_123852_create_forex_schemas_table",
+                           "batch":  40
+                       },
+                       {
+                           "migration":  "2023_11_10_152116_create_forex_accounts_table",
+                           "batch":  41
+                       },
+                       {
+                           "migration":  "2023_12_18_205601_create_advertisments_table",
+                           "batch":  42
+                       },
+                       {
+                           "migration":  "2023_12_26_114021_create_ib_questions_table",
+                           "batch":  43
+                       },
+                       {
+                           "migration":  "2024_01_06_175151_create_ib_question_answers_table",
+                           "batch":  44
+                       },
+                       {
+                           "migration":  "2024_01_15_071756_create_advertisement_materials_table",
+                           "batch":  45
+                       },
+                       {
+                           "migration":  "2024_01_22_090533_create_risk_profile_tags_table",
+                           "batch":  46
+                       },
+                       {
+                           "migration":  "2024_01_24_124442_create_risk_profile_tags_users_table",
+                           "batch":  46
+                       },
+                       {
+                           "migration":  "2024_01_27_200338_create_user_imports_table",
+                           "batch":  47
+                       },
+                       {
+                           "migration":  "2024_01_29_210542_add_priority_to_forex_schemas_table",
+                           "batch":  47
+                       },
+                       {
+                           "migration":  "2024_02_01_192649_create_ib_schemas_table",
+                           "batch":  48
+                       },
+                       {
+                           "migration":  "2024_02_02_191947_create_black_list_countries_table",
+                           "batch":  49
+                       },
+                       {
+                           "migration":  "2024_02_05_185000_add_spread_commission_to_forex_schemas_table",
+                           "batch":  50
+                       },
+                       {
+                           "migration":  "2024_02_05_200117_create_ib_transactions_table",
+                           "batch":  51
+                       },
+                       {
+                           "migration":  "2024_02_05_212104_add_multi_ib_to_users_table",
+                           "batch":  51
+                       },
+                       {
+                           "migration":  "2024_03_01_115643_add_kyc_columns_to_users_table",
+                           "batch":  52
+                       },
+                       {
+                           "migration":  "2024_05_01_104246_add_2fa_to_admins_table",
+                           "batch":  53
+                       },
+                       {
+                           "migration":  "2024_05_03_063940_create_admin_login_activities_table",
+                           "batch":  53
+                       },
+                       {
+                           "migration":  "2024_04_29_092041_add_account_limit_to_users_table",
+                           "batch":  54
+                       },
+                       {
+                           "migration":  "2024_06_26_180113_add_country_to_deposit_methods_table",
+                           "batch":  54
+                       },
+                       {
+                           "migration":  "2024_06_26_200044_add_country_to_withdraw_methods_table",
+                           "batch":  54
+                       },
+                       {
+                           "migration":  "2024_06_27_070125_add_account_limit_to_forex_schemas",
+                           "batch":  54
+                       },
+                       {
+                           "migration":  "2024_06_28_192526_add_comment_to_users_table",
+                           "batch":  54
+                       },
+                       {
+                           "migration":  "2024_07_14_115325_create_kyc_levels_table",
+                           "batch":  55
+                       },
+                       {
+                           "migration":  "2024_07_15_163014_create_kyc_sub_levels_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_16_115809_add_column_to_kycs_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_22_190217_create_kyc_user_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_23_124241_add_columns_to_users_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_24_165633_add_range_to_forex_schemas",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_29_100031_create_countries_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_29_123800_create_customer_groups_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_29_172713_create_departments_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_30_065829_create_designations_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_30_084126_add_notes_column_to_users_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_07_30_103258_create_customer_group_has_customers_table",
+                           "batch":  56
+                       },
+                       {
+                           "migration":  "2024_03_07_104845_add_info_columns_to_email_templates_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_07_31_121251_create_department_has_staff_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_07_31_121352_create_designation_has_staff_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_05_065922_create_symbols_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_05_065924_create_symbol_groups_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_05_165007_create_symbol_group_has_symbols_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_07_062236_create_rebate_rules_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_07_080903_create_rebate_rule_has_groups_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_12_102956_create_employments_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_12_110743_add_employment_id_to_users_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_20_134231_create_banners_table",
+                           "batch":  57
+                       },
+                       {
+                           "migration":  "2024_08_20_222043_add_level_to_referral_relationships",
+                           "batch":  57
+                       }
+                   ]
+}
