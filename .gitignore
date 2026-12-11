@@ -7,7 +7,15 @@
 /vendor
 .env
 .env.backup
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.dump
+/database-backups/
+/android/local.properties
 .htaccess
+!/public/.htaccess
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
